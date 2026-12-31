@@ -39,6 +39,17 @@ void main() {
       );
       expect(results, isNotEmpty);
     });
+
+    test('filters by income cap and no-income-cap', () {
+      final noCap = ScholarshipSearchService.search(
+        opportunities: catalog,
+        noIncomeCapOnly: true,
+      );
+      expect(noCap, isNotEmpty);
+      for (final opp in noCap) {
+        expect(opp.criteria.maxAnnualIncome, isNull);
+      }
+    });
   });
 
   testWidgets('ExploreScreen searches by name and education level', (

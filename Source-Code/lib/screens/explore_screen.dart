@@ -30,6 +30,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
   OpportunityCategory? _selectedCategory;
   EducationLevel? _selectedEducation;
   String? _selectedState;
+  int? _selectedIncomeCap;
+  bool _noIncomeCapOnly = false;
   bool _eligibleOnly = false;
 
   @override
@@ -48,6 +50,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       _selectedCategory = widget.initialCategory;
       _selectedEducation = null;
       _selectedState = null;
+      _selectedIncomeCap = null;
+      _noIncomeCapOnly = false;
       _eligibleOnly = false;
       _searchController.text = widget.initialQuery ?? '';
     }
@@ -65,6 +69,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       _selectedCategory = null;
       _selectedEducation = null;
       _selectedState = null;
+      _selectedIncomeCap = null;
+      _noIncomeCapOnly = false;
       _eligibleOnly = false;
     });
   }
@@ -112,6 +118,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
       state: _selectedState,
       educationLevel: _selectedEducation,
       category: _selectedCategory,
+      maxIncomeCap: _selectedIncomeCap,
+      noIncomeCapOnly: _noIncomeCapOnly,
       isEligible: _eligibleOnly
           ? (opp) => widget.state.evaluate(opp).isEligible
           : null,
@@ -121,6 +129,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
         _selectedCategory != null ||
         _selectedEducation != null ||
         _selectedState != null ||
+        _selectedIncomeCap != null ||
+        _noIncomeCapOnly ||
         _eligibleOnly;
 
     return SafeArea(
@@ -181,6 +191,59 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     ),
                     label: Text(_selectedState ?? 'All States'),
                     onPressed: _pickState,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ActionChip(
+                    avatar: Icon(
+                      Icons.payments_outlined,
+                      size: 16,
+                      color: (_selectedIncomeCap != null || _noIncomeCapOnly)
+                          ? scheme.primary
+                          : scheme.onSurfaceVariant,
+                    ),
+                    label: Text(
+                      _noIncomeCapOnly
+                          ? 'No Income Cap'
+                          : _selectedIncomeCap != null
+                              ? 'Income ≤ ₹${(_selectedIncomeCap! / 100000).toStringAsFixed(0)}L'
+                              : 'All Incomes',
+                    ),
+                    onPressed: () async {
+                      final options = <(String, int?, bool)>[
+                        ('All Incomes', null, false),
+                        ('Up to ₹4 Lakh', 400000, false),
+                        ('Up to ₹6 Lakh', 600000, false),
+                        ('Up to ₹10 Lakh', 1000000, false),
+                        ('No Income Cap', null, true),
+                      ];
+                      final picked = await showModalBottomSheet<(String, int?, bool)>(
+                        context: context,
+                        useSafeArea: true,
+                        showDragHandle: true,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+                        ),
+                        builder: (ctx) => ListView(
+                          shrinkWrap: true,
+                          children: options
+                              .map(
+                                (opt) => ListTile(
+                                  title: Text(opt.$1),
+                                  onTap: () => Navigator.of(ctx).pop(opt),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      );
+                      if (picked != null) {
+                        setState(() {
+                          _selectedIncomeCap = picked.$2;
+                          _noIncomeCapOnly = picked.$3;
+                        });
+                      }
+                    },
                   ),
                 ),
                 Padding(

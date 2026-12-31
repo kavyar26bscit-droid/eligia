@@ -11,6 +11,8 @@ class ScholarshipSearchService {
     String? state,
     EducationLevel? educationLevel,
     OpportunityCategory? category,
+    int? maxIncomeCap,
+    bool noIncomeCapOnly = false,
     bool Function(Opportunity)? isEligible,
   }) {
     final normalizedQuery = query.trim().toLowerCase();
@@ -23,6 +25,16 @@ class ScholarshipSearchService {
 
       if (educationLevel != null &&
           !opp.criteria.allowedEducation.contains(educationLevel)) {
+        return false;
+      }
+
+      if (noIncomeCapOnly && opp.criteria.maxAnnualIncome != null) {
+        return false;
+      }
+
+      if (maxIncomeCap != null &&
+          opp.criteria.maxAnnualIncome != null &&
+          opp.criteria.maxAnnualIncome! < maxIncomeCap) {
         return false;
       }
 
