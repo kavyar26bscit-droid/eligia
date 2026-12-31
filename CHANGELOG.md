@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.17.0] — Prompt 17 Step-by-Step Application Guide (2026-12-31)
+
+### Added
+- **Application Guide:** Added `ApplicationGuideScreen` with a 5-step interactive scholarship application walkthrough, progress indicator, and pro tips, linked from `HomeScreen`.
+- **Docs:** Added `docs/prompts/prompt-17.md` and updated `CHANGELOG.md`.
+
 ## [0.16.0] — Prompt 16 Government Services & Certificates Hub (2026-12-31)
 
 ### Added
