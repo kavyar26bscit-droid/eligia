@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.12.0] — Prompt 12 Per-Scholarship Document Checklist (2026-12-31)
+
+### Added
+- **Per-Scholarship Document Checklist:** Added interactive document readiness tracking per scholarship in `EligiaState` and `showOpportunityDetailSheet` with a live `X / Y ready` progress bar and checkboxes.
+- **Docs:** Added `docs/prompts/prompt-12.md` and updated `CHANGELOG.md`.
+
 ## [0.11.0] — Prompt 11 AI Scholarship Assistant (2026-12-31)
 
 ### Added
