@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.11.0] — Prompt 11 AI Scholarship Assistant (2026-12-31)
+
+### Added
+- **Scholarship Assistant Service & UI:** Added `ScholarshipAssistantService` and `AssistantScreen` (**Ask Eligia AI**) with starter prompt chips, conversational replies, and clickable inline scholarship cards.
+- **Tests & Docs:** Added `test/assistant_test.dart`, `docs/prompts/prompt-11.md`, and updated `CHANGELOG.md`.
+
 ## [0.10.0] — Prompt 10 Multi-Criteria Scholarship Filters (2026-12-31)
 
 ### Added
