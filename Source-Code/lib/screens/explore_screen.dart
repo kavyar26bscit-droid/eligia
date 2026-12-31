@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../data/profile_options.dart';
 import '../models/opportunity.dart';
+import '../services/scholarship_search_service.dart';
 import '../state/eligia_state.dart';
 import '../widgets/opportunity_card.dart';
 import 'opportunity_detail_sheet.dart';
@@ -26,6 +28,8 @@ class ExploreScreen extends StatefulWidget {
 class _ExploreScreenState extends State<ExploreScreen> {
   final TextEditingController _searchController = TextEditingController();
   OpportunityCategory? _selectedCategory;
+  EducationLevel? _selectedEducation;
+  String? _selectedState;
   bool _eligibleOnly = false;
 
   @override
@@ -42,6 +46,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.didUpdateWidget(oldWidget);
     if (widget.filterRequestId != oldWidget.filterRequestId) {
       _selectedCategory = widget.initialCategory;
+      _selectedEducation = null;
+      _selectedState = null;
       _eligibleOnly = false;
       _searchController.text = widget.initialQuery ?? '';
     }
@@ -53,31 +59,69 @@ class _ExploreScreenState extends State<ExploreScreen> {
     super.dispose();
   }
 
+  void _resetAll() {
+    _searchController.clear();
+    setState(() {
+      _selectedCategory = null;
+      _selectedEducation = null;
+      _selectedState = null;
+      _eligibleOnly = false;
+    });
+  }
+
+  Future<void> _pickState() async {
+    final options = ['All States', ...ProfileOptions.states];
+    final chosen = await showModalBottomSheet<String>(
+      context: context,
+      useSafeArea: true,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (ctx) {
+        return ListView.builder(
+          itemCount: options.length,
+          itemBuilder: (context, index) {
+            final item = options[index];
+            final isSelected = (_selectedState ?? 'All States') == item;
+            return ListTile(
+              title: Text(item),
+              trailing: isSelected ? const Icon(Icons.check_rounded) : null,
+              onTap: () => Navigator.of(ctx).pop(item),
+            );
+          },
+        );
+      },
+    );
+    if (chosen != null) {
+      setState(() {
+        _selectedState = chosen == 'All States' ? null : chosen;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final query = _searchController.text.trim().toLowerCase();
+    final query = _searchController.text;
 
-    final filtered = widget.state.rankedOpportunities.where((opp) {
-      if (_selectedCategory != null && opp.category != _selectedCategory) {
-        return false;
-      }
-      if (_eligibleOnly && !widget.state.evaluate(opp).isEligible) {
-        return false;
-      }
-      if (query.isNotEmpty) {
-        final haystack = [
-          opp.title,
-          opp.provider,
-          opp.category.label,
-          opp.benefitHighlight,
-          ...opp.tags,
-        ].join(' ').toLowerCase();
-        return haystack.contains(query);
-      }
-      return true;
-    }).toList();
+    final filtered = ScholarshipSearchService.search(
+      opportunities: widget.state.rankedOpportunities,
+      query: query,
+      state: _selectedState,
+      educationLevel: _selectedEducation,
+      category: _selectedCategory,
+      isEligible: _eligibleOnly
+          ? (opp) => widget.state.evaluate(opp).isEligible
+          : null,
+    );
+
+    final hasActiveFilters = query.trim().isNotEmpty ||
+        _selectedCategory != null ||
+        _selectedEducation != null ||
+        _selectedState != null ||
+        _eligibleOnly;
 
     return SafeArea(
       child: Column(
@@ -91,7 +135,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 Text('Explore Opportunities', style: theme.textTheme.headlineMedium),
                 const SizedBox(height: 4),
                 Text(
-                  'Ranked live by your Eligia eligibility score.',
+                  'Search by scholarship name, state, or education level.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: scheme.onSurfaceVariant,
                   ),
@@ -101,7 +145,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                   controller: _searchController,
                   onChanged: (_) => setState(() {}),
                   decoration: InputDecoration(
-                    hintText: 'Search scholarships, grants, schemes...',
+                    hintText: 'Search scholarships by name, provider, or tag...',
                     prefixIcon: const Icon(Icons.search_rounded),
                     suffixIcon: query.isNotEmpty
                         ? IconButton(
@@ -118,6 +162,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ],
             ),
           ),
+          // Category + State + Eligible filter strip
           SizedBox(
             height: 44,
             child: ListView(
@@ -126,12 +171,28 @@ class _ExploreScreenState extends State<ExploreScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
+                  child: ActionChip(
+                    avatar: Icon(
+                      Icons.location_on_outlined,
+                      size: 16,
+                      color: _selectedState != null
+                          ? scheme.primary
+                          : scheme.onSurfaceVariant,
+                    ),
+                    label: Text(_selectedState ?? 'All States'),
+                    onPressed: _pickState,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
                   child: FilterChip(
                     selected: _eligibleOnly,
                     avatar: Icon(
                       Icons.verified_rounded,
                       size: 16,
-                      color: _eligibleOnly ? scheme.onPrimaryContainer : scheme.secondary,
+                      color: _eligibleOnly
+                          ? scheme.onPrimaryContainer
+                          : scheme.secondary,
                     ),
                     label: const Text('Eligible Only'),
                     onSelected: (v) => setState(() => _eligibleOnly = v),
@@ -161,13 +222,56 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ],
             ),
           ),
+          const SizedBox(height: 8),
+          // Education Level filter strip
+          SizedBox(
+            height: 40,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    selected: _selectedEducation == null,
+                    label: const Text('All Levels'),
+                    onSelected: (_) => setState(() => _selectedEducation = null),
+                  ),
+                ),
+                ...EducationLevel.values.map(
+                  (level) => Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ChoiceChip(
+                      selected: _selectedEducation == level,
+                      label: Text(level.label),
+                      onSelected: (_) => setState(
+                        () => _selectedEducation =
+                            _selectedEducation == level ? null : level,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-            child: Text(
-              '${filtered.length} ${filtered.length == 1 ? 'opportunity' : 'opportunities'} found',
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: scheme.onSurfaceVariant,
-              ),
+            padding: const EdgeInsets.fromLTRB(16, 10, 16, 6),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${filtered.length} ${filtered.length == 1 ? 'opportunity' : 'opportunities'} found',
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+                if (hasActiveFilters)
+                  TextButton(
+                    onPressed: _resetAll,
+                    child: const Text('Clear all'),
+                  ),
+              ],
             ),
           ),
           Expanded(
@@ -198,13 +302,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ),
                           const SizedBox(height: 16),
                           OutlinedButton(
-                            onPressed: () {
-                              _searchController.clear();
-                              setState(() {
-                                _selectedCategory = null;
-                                _eligibleOnly = false;
-                              });
-                            },
+                            onPressed: _resetAll,
                             child: const Text('Reset Filters'),
                           ),
                         ],
