@@ -2,6 +2,15 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
 
+## [0.6.0] — Prompt 6 Scholarship Search Feature (2026-12-31)
+
+**Commit progress:** 35 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 + 5 Prompt 4 + 5 Prompt 5 + 5 Prompt 6 commits)
+
+### Added
+- **Scholarship Search Service:** `ScholarshipSearchService` filtering opportunities by scholarship name/keyword, state/region, education level, category, and eligibility status.
+- **Explore Screen Filters:** Added **State / Region** picker chip (`All States` + Indian states) and **Education Level** filter chips (`All Levels` through `Professional`) plus one-tap **Clear all**.
+- **Tests & Docs:** Added `test/search_test.dart`, `docs/prompts/prompt-06.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.5.0] — Prompt 5 Scholarships & Recommendations Dashboard (2026-12-31)
 
 **Commit progress:** 30 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 + 5 Prompt 4 + 5 Prompt 5 commits)
