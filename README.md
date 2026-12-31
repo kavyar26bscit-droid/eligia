@@ -3,7 +3,7 @@
 > **Discover what you qualify for.**  
 > **Platform:** Android (Flutter · Material 3)  
 > **Package ID:** `com.eligia.app`  
-> **Status:** In Progress — Prompt 6 Scholarship Search Complete (**35 / 40 commits**; commit #41 reserved for release APK)
+> **Status:** Development Complete — **40 / 40 commits** (commit **#41** reserved for the verified release APK)
 
 ---
 
@@ -70,7 +70,8 @@ Because Java, Flutter, and the Android SDK are not installed on the local develo
 - **Prompt 4:** 5 commits (student profile page with name, age, education, income, location, Profile tab, tests, docs)
 - **Prompt 5:** 5 commits (recommendations engine, Scholarships Dashboard, Home integration, tests, docs)
 - **Prompt 6:** 5 commits (scholarship search by name, state, and education level, Explore UI filters, tests, docs)
-- **Current Total:** **35 / 40 commits**
+- **Prompt 7:** 5 commits (automatic profile-based eligibility checker, What-If simulator, tests, docs)
+- **Current Total:** **40 / 40 commits**
 - **Commit #41:** Reserved for the final verified release APK (`apk/Eligia-v1.0.0.apk`).
 
 See [CHANGELOG.md](CHANGELOG.md) and [docs/prompts/](docs/prompts/) for details.

@@ -2,6 +2,15 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
 
+## [0.7.0] — Prompt 7 Automatic Eligibility Checker (2026-12-31)
+
+**Commit progress:** 40 / 40 commits (ready for commit **#41** release APK)
+
+### Added
+- **Automatic Eligibility Service:** `AutoEligibilityService` evaluates the student's saved `UserProfile` across all opportunities and buckets results into `eligible`, `likely`, and `review` tiers.
+- **Upgraded Checker Screen:** `CheckerScreen` displays automatic profile-synced matches (`Eligible Now`, `Eligible For You` cards) alongside the interactive **What-If Simulator**.
+- **Tests & Docs:** Added `test/auto_eligibility_test.dart`, `docs/prompts/prompt-07.md`, and finalized `README.md` / `CHANGELOG.md` at **40 / 40 commits**.
+
 ## [0.6.0] — Prompt 6 Scholarship Search Feature (2026-12-31)
 
 **Commit progress:** 35 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 + 5 Prompt 4 + 5 Prompt 5 + 5 Prompt 6 commits)
