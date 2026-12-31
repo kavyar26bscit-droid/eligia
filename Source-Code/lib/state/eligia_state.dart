@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/auth_user.dart';
 import '../models/opportunity.dart';
+import '../models/uploaded_document.dart';
 import '../data/sample_opportunities.dart';
 import '../models/eligibility_result.dart';
 import '../models/user_profile.dart';
@@ -29,6 +30,22 @@ class EligiaState extends ChangeNotifier {
   final Map<String, ApplicationStatus> _savedStatuses = {};
   final Map<String, Set<String>> _checkedDocuments = {};
   final Set<String> _reminderIds = {'merit-bright-2027', 'green-campus-grant'};
+  final List<UploadedDocument> _uploadedDocuments = [
+    UploadedDocument(
+      id: 'doc-1',
+      title: 'Aadhaar / Government Photo ID',
+      fileName: 'aadhaar_kavya_verified.pdf',
+      fileSizeLabel: '420 KB',
+      uploadedAt: DateTime(2026, 12, 30),
+    ),
+    UploadedDocument(
+      id: 'doc-2',
+      title: 'Latest Semester Marksheet',
+      fileName: 'sem4_marksheet.pdf',
+      fileSizeLabel: '685 KB',
+      uploadedAt: DateTime(2026, 12, 31),
+    ),
+  ];
 
   List<Opportunity> get opportunities => List.unmodifiable(_opportunities);
   UserProfile get profile => _profile;
@@ -37,6 +54,31 @@ class EligiaState extends ChangeNotifier {
   bool get isAuthenticated => _authService.isAuthenticated;
   bool get isGuestMode => _guestMode;
   Map<String, ApplicationStatus> get savedStatuses => Map.unmodifiable(_savedStatuses);
+  List<UploadedDocument> get uploadedDocuments =>
+      List.unmodifiable(_uploadedDocuments);
+
+  void uploadDocument({
+    required String title,
+    required String fileName,
+    String fileSizeLabel = '512 KB',
+  }) {
+    _uploadedDocuments.insert(
+      0,
+      UploadedDocument(
+        id: 'doc-${DateTime.now().millisecondsSinceEpoch}',
+        title: title.trim(),
+        fileName: fileName.trim(),
+        fileSizeLabel: fileSizeLabel,
+        uploadedAt: DateTime.now(),
+      ),
+    );
+    notifyListeners();
+  }
+
+  void removeDocument(String id) {
+    _uploadedDocuments.removeWhere((d) => d.id == id);
+    notifyListeners();
+  }
 
   AuthResult register({
     required String fullName,

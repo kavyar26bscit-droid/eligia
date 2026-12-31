@@ -18,6 +18,7 @@ import '../widgets/score_ring.dart';
 import 'application_guide_screen.dart';
 import 'assistant_screen.dart';
 import 'dashboard_screen.dart';
+import 'document_vault_screen.dart';
 import 'government_services_screen.dart';
 import 'opportunity_detail_sheet.dart';
 
@@ -53,7 +54,11 @@ class _HomeScreenState extends State<HomeScreen> {
       case 'saved':
         widget.onOpenSaved();
       case 'documents':
-        showDocumentChecklistSheet(context);
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => DocumentVaultScreen(state: widget.state),
+          ),
+        );
       case 'deadlines':
         final ctx = _deadlinesKey.currentContext;
         if (ctx != null) {
