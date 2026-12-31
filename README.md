@@ -24,6 +24,7 @@
 - **Opportunity Detail Sheet:** Full breakdown of matched vs. missing eligibility criteria, benefits, deadlines, and required documents checklist.
 - **Offline-First Auth & Catalog:** Local email & password **Login** and **Register** pages (salted password hashing, password strength meter, demo account `kavya@eligia.app` / `Eligia123`, Forgot Password flow, Guest mode, and Account Sign-Out sheet), plus 12 curated opportunities ready immediately.
 - **Multilingual UI (English & Tamil):** One-tap language toggle (**EN / தமிழ்**) in the Home AppBar and Account sheet, powered by `lib/l10n/app_strings.dart`.
+- **Secure Backend & Database Layer:** Relational schema (`student_profiles`, `scholarships`, `applications`, `uploaded_documents`) and swappable `EligiaBackendRepository` / `SecureLocalDatabase` with integrity checksums, live sync status sheet, and snapshot export.
 - **Automated CI APK Builds:** GitHub Actions workflow runs `flutter analyze`, `flutter test`, and builds the release APK on every push.
 
 ---

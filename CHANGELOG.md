@@ -2,6 +2,13 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.21.0] — Prompt 21 Secure Backend & Database Integration (2026-12-31)
+
+### Added
+- **Database Schema & Repository:** Added `EligiaDatabaseSchema` (`student_profiles`, `scholarships`, `applications`, `uploaded_documents` SQL DDL), `EligiaBackendRepository`, and `SecureLocalDatabase` with integrity checksums and encoded backup export.
+- **State & UI Integration:** Connected `EligiaState` to `EligiaBackendRepository` and added `showBackendStatusSheet` inside `AccountSheet` for live record counts and one-tap **Sync Database Now**.
+- **Tests & Docs:** Added `test/backend_repository_test.dart`, `docs/prompts/prompt-21.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.20.0] — Prompt 20 Multilingual Support (English & Tamil) (2026-12-31)
 
 ### Added
