@@ -17,8 +17,8 @@ class EligiaState extends ChangeNotifier {
   })  : _opportunities = opportunities ?? buildSampleOpportunities(),
         _profile = initialProfile ?? const UserProfile(),
         _authService = authService ?? AuthService() {
-    _savedStatuses['merit-bright-2027'] = ApplicationStatus.preparing;
-    _savedStatuses['state-higher-ed-scheme'] = ApplicationStatus.saved;
+    _savedStatuses['merit-bright-2027'] = ApplicationStatus.submitted;
+    _savedStatuses['state-higher-ed-scheme'] = ApplicationStatus.pending;
   }
 
   final List<Opportunity> _opportunities;
@@ -132,7 +132,7 @@ class EligiaState extends ChangeNotifier {
     if (_savedStatuses.containsKey(opportunityId)) {
       _savedStatuses.remove(opportunityId);
     } else {
-      _savedStatuses[opportunityId] = ApplicationStatus.saved;
+      _savedStatuses[opportunityId] = ApplicationStatus.pending;
     }
     notifyListeners();
   }
@@ -145,7 +145,7 @@ class EligiaState extends ChangeNotifier {
   void cycleApplicationStatus(String opportunityId) {
     final current = _savedStatuses[opportunityId];
     if (current == null) {
-      _savedStatuses[opportunityId] = ApplicationStatus.saved;
+      _savedStatuses[opportunityId] = ApplicationStatus.pending;
     } else {
       _savedStatuses[opportunityId] = current.next;
     }

@@ -24,9 +24,10 @@ enum EducationLevel {
 }
 
 enum ApplicationStatus {
-  saved('Saved'),
-  preparing('Preparing'),
-  submitted('Submitted');
+  pending('Pending'),
+  submitted('Submitted'),
+  approved('Approved'),
+  rejected('Rejected');
 
   const ApplicationStatus(this.label);
 
@@ -34,12 +35,14 @@ enum ApplicationStatus {
 
   ApplicationStatus get next {
     switch (this) {
-      case ApplicationStatus.saved:
-        return ApplicationStatus.preparing;
-      case ApplicationStatus.preparing:
+      case ApplicationStatus.pending:
         return ApplicationStatus.submitted;
       case ApplicationStatus.submitted:
-        return ApplicationStatus.saved;
+        return ApplicationStatus.approved;
+      case ApplicationStatus.approved:
+        return ApplicationStatus.rejected;
+      case ApplicationStatus.rejected:
+        return ApplicationStatus.pending;
     }
   }
 }

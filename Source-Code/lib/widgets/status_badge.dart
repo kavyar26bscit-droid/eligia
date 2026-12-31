@@ -72,20 +72,25 @@ class ApplicationStatusBadge extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
 
     final (Color bg, Color fg, IconData icon) = switch (status) {
-      ApplicationStatus.saved => (
-          scheme.surfaceContainerHighest,
-          scheme.onSurface,
-          Icons.bookmark_rounded,
-        ),
-      ApplicationStatus.preparing => (
+      ApplicationStatus.pending => (
           scheme.tertiaryContainer,
           scheme.onTertiaryContainer,
-          Icons.edit_note_rounded,
+          Icons.hourglass_top_rounded,
         ),
       ApplicationStatus.submitted => (
+          scheme.primaryContainer,
+          scheme.onPrimaryContainer,
+          Icons.send_rounded,
+        ),
+      ApplicationStatus.approved => (
           scheme.secondaryContainer,
           scheme.onSecondaryContainer,
-          Icons.task_alt_rounded,
+          Icons.verified_rounded,
+        ),
+      ApplicationStatus.rejected => (
+          scheme.errorContainer,
+          scheme.onErrorContainer,
+          Icons.cancel_outlined,
         ),
     };
 

@@ -22,11 +22,17 @@ class SavedScreen extends StatelessWidget {
     final scheme = theme.colorScheme;
     final saved = state.savedOpportunities;
 
-    final preparingCount = saved
-        .where((o) => state.statusOf(o.id) == ApplicationStatus.preparing)
+    final pendingCount = saved
+        .where((o) => state.statusOf(o.id) == ApplicationStatus.pending)
         .length;
     final submittedCount = saved
         .where((o) => state.statusOf(o.id) == ApplicationStatus.submitted)
+        .length;
+    final approvedCount = saved
+        .where((o) => state.statusOf(o.id) == ApplicationStatus.approved)
+        .length;
+    final rejectedCount = saved
+        .where((o) => state.statusOf(o.id) == ApplicationStatus.rejected)
         .length;
 
     return SafeArea(
@@ -47,25 +53,33 @@ class SavedScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: _TrackerCountCard(
-                  label: 'Saved',
-                  count: saved.length,
-                  color: scheme.primary,
-                ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: _TrackerCountCard(
-                  label: 'Preparing',
-                  count: preparingCount,
+                  label: 'Pending',
+                  count: pendingCount,
                   color: scheme.tertiary,
                 ),
               ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Expanded(
                 child: _TrackerCountCard(
                   label: 'Submitted',
                   count: submittedCount,
+                  color: scheme.primary,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _TrackerCountCard(
+                  label: 'Approved',
+                  count: approvedCount,
                   color: scheme.secondary,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _TrackerCountCard(
+                  label: 'Rejected',
+                  count: rejectedCount,
+                  color: scheme.error,
                 ),
               ),
             ],
@@ -108,7 +122,7 @@ class SavedScreen extends StatelessWidget {
             )
           else
             ...saved.map((opp) {
-              final status = state.statusOf(opp.id) ?? ApplicationStatus.saved;
+              final status = state.statusOf(opp.id) ?? ApplicationStatus.pending;
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Column(
