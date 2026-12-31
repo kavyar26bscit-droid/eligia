@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../models/opportunity.dart';
 import '../state/eligia_state.dart';
@@ -219,6 +220,43 @@ void showOpportunityDetailSheet(
                             ),
                           ),
                         ),
+                        const SizedBox(height: 20),
+                        Text('Application Link', style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 10),
+                        Card(
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.open_in_new_rounded,
+                              color: scheme.primary,
+                            ),
+                            title: Text(
+                              opportunity.applyUrlLabel,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'https://eligia.app/apply/${opportunity.id}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            trailing: IconButton(
+                              tooltip: 'Copy application link',
+                              icon: const Icon(Icons.copy_rounded, size: 18),
+                              onPressed: () {
+                                final url =
+                                    'https://eligia.app/apply/${opportunity.id}';
+                                Clipboard.setData(ClipboardData(text: url));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    content: Text('Copied $url'),
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -259,6 +297,43 @@ void showOpportunityDetailSheet(
                               status == null
                                   ? 'Start Tracking'
                                   : 'Mark ${status.next.label}',
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text('Application Link', style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 10),
+                        Card(
+                          child: ListTile(
+                            leading: Icon(
+                              Icons.open_in_new_rounded,
+                              color: scheme.primary,
+                            ),
+                            title: Text(
+                              opportunity.applyUrlLabel,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            subtitle: Text(
+                              'https://eligia.app/apply/${opportunity.id}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            trailing: IconButton(
+                              tooltip: 'Copy application link',
+                              icon: const Icon(Icons.copy_rounded, size: 18),
+                              onPressed: () {
+                                final url =
+                                    'https://eligia.app/apply/${opportunity.id}';
+                                Clipboard.setData(ClipboardData(text: url));
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    content: Text('Copied $url'),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                         ),
