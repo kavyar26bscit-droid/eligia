@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.16.0] — Prompt 16 Government Services & Certificates Hub (2026-12-31)
+
+### Added
+- **Government Services Screen:** Added `GovernmentServicesScreen` with `All`, `Certificates`, and `Govt. Schemes` tabs covering student certificates and active government schemes, linked from `HomeScreen`.
+- **Docs:** Added `docs/prompts/prompt-16.md` and updated `CHANGELOG.md`.
+
 ## [0.15.0] — Prompt 15 Deadline Reminder System (2026-12-31)
 
 ### Added
