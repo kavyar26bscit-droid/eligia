@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../models/opportunity.dart';
+import '../services/auto_eligibility_service.dart';
 import '../state/eligia_state.dart';
+import '../widgets/opportunity_card.dart';
 import '../widgets/score_ring.dart';
+import 'opportunity_detail_sheet.dart';
 
 class CheckerScreen extends StatelessWidget {
   const CheckerScreen({
@@ -32,7 +35,10 @@ class CheckerScreen extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final profile = state.profile;
-    final eligibleCount = state.eligibleOpportunities.length;
+    final report = AutoEligibilityService.run(
+      profile: profile,
+      opportunities: state.opportunities,
+    );
 
     return SafeArea(
       child: ListView(
@@ -41,14 +47,15 @@ class CheckerScreen extends StatelessWidget {
           Text('Eligibility Checker', style: theme.textTheme.headlineMedium),
           const SizedBox(height: 4),
           Text(
-            'Tune your profile to recalculate matches instantly across all opportunities.',
+            'Automatically evaluated from ${profile.firstName}\'s saved profile '
+            '(${profile.educationLevel.label} · ${profile.formattedLocation}).',
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 18),
 
-          // Live Summary Banner
+          // Live Automatic Summary Banner
           Card(
             color: scheme.primaryContainer.withValues(alpha: 0.65),
             child: Padding(
@@ -56,7 +63,7 @@ class CheckerScreen extends StatelessWidget {
               child: Row(
                 children: [
                   ScoreRing(
-                    score: state.averageMatchScore,
+                    score: report.averageScore,
                     size: 74,
                     strokeWidth: 7,
                     trackColor: scheme.primary.withValues(alpha: 0.16),
@@ -70,7 +77,7 @@ class CheckerScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '$eligibleCount Eligible Matches',
+                          '${report.eligible.length} Eligible Now',
                           style: theme.textTheme.titleLarge?.copyWith(
                             color: scheme.onPrimaryContainer,
                             fontWeight: FontWeight.w800,
@@ -78,7 +85,8 @@ class CheckerScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Out of ${state.opportunities.length} curated programs in your catalog.',
+                          '${report.likely.length} likely matches · '
+                          '${report.review.length} need review',
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: scheme.onPrimaryContainer.withValues(alpha: 0.85),
                           ),
@@ -92,7 +100,41 @@ class CheckerScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
 
-          // Education Level
+          // Automatic Eligible Matches Preview
+          if (report.eligible.isNotEmpty) ...[
+            Text('Eligible For You', style: theme.textTheme.titleLarge),
+            const SizedBox(height: 10),
+            ...report.eligible.take(3).map(
+                  (entry) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: OpportunityCard(
+                      opportunity: entry.opportunity,
+                      result: entry.result,
+                      isSaved: state.isSaved(entry.opportunity.id),
+                      compact: true,
+                      onToggleSave: () => state.toggleSaved(entry.opportunity.id),
+                      onTap: () => showOpportunityDetailSheet(
+                        context,
+                        opportunity: entry.opportunity,
+                        state: state,
+                      ),
+                    ),
+                  ),
+                ),
+            const SizedBox(height: 12),
+          ],
+
+          // Interactive What-If Simulator
+          Text('What-If Simulator', style: theme.textTheme.titleLarge),
+          const SizedBox(height: 4),
+          Text(
+            'Adjust any parameter to test how your eligibility changes.',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 14),
+
           Text('Education Level', style: theme.textTheme.titleMedium),
           const SizedBox(height: 10),
           Wrap(
@@ -108,9 +150,8 @@ class CheckerScreen extends StatelessWidget {
               );
             }).toList(),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
 
-          // Academic Score Slider
           _SliderSection(
             title: 'Academic Score',
             valueLabel: '${profile.academicScore.toStringAsFixed(0)}%',
@@ -121,9 +162,8 @@ class CheckerScreen extends StatelessWidget {
             onChanged: (v) =>
                 state.updateProfile(profile.copyWith(academicScore: v)),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
 
-          // Family Income Slider
           _SliderSection(
             title: 'Annual Family Income',
             valueLabel: _formatIncome(profile.annualFamilyIncome),
@@ -135,9 +175,8 @@ class CheckerScreen extends StatelessWidget {
               profile.copyWith(annualFamilyIncome: v.round()),
             ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 14),
 
-          // Age Slider
           _SliderSection(
             title: 'Age',
             valueLabel: '${profile.age} years',
@@ -147,9 +186,8 @@ class CheckerScreen extends StatelessWidget {
             value: profile.age.toDouble().clamp(15, 40),
             onChanged: (v) => state.updateProfile(profile.copyWith(age: v.round())),
           ),
-          const SizedBox(height: 22),
+          const SizedBox(height: 18),
 
-          // Interest Tags
           Text('Focus Areas & Interests', style: theme.textTheme.titleMedium),
           const SizedBox(height: 10),
           Wrap(
@@ -172,12 +210,12 @@ class CheckerScreen extends StatelessWidget {
               );
             }).toList(),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: 24),
 
           FilledButton.icon(
             onPressed: onViewMatches,
             icon: const Icon(Icons.arrow_forward_rounded),
-            label: Text('View $eligibleCount Eligible Matches'),
+            label: Text('View ${report.eligible.length} Eligible Matches'),
           ),
         ],
       ),
