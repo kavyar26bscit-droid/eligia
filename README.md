@@ -3,7 +3,7 @@
 > **Discover what you qualify for.**  
 > **Platform:** Android (Flutter · Material 3)  
 > **Package ID:** `com.eligia.app`  
-> **Status:** In Progress — Prompt 1 Foundation Complete (**10 / 40 commits**; commit #41 reserved for release APK)
+> **Status:** In Progress — Prompt 2 Home Screen Complete (**15 / 40 commits**; commit #41 reserved for release APK)
 
 ---
 
@@ -16,8 +16,8 @@
 - **Full Light & Dark Theme:** Automatic system theme support plus an in-app cycle toggle (System / Light / Dark).
 - **Live Eligibility Scoring Engine:** Deterministic rule-based scoring (`EligibilityEngine`) evaluating education level, annual family income, age range, minimum academic score, and interest tags.
 - **4 Core Screens:**
-  - **Home** — Eligibility readiness hero card, quick stats, category shortcuts, top matched carousel, and closing-soon alerts.
-  - **Explore** — Real-time search, category filters, and "Eligible Only" toggle ranked live by score.
+  - **Home** — Eligibility readiness hero card, 4-tile **Quick Access** strip (`Check Match`, `Saved List`, `Doc Vault`, `Deadlines`), 2-column **Scholarship Categories** grid with live counts, **Government Services** carousel with step-by-step detail sheets, quick stats, top matches carousel, and closing-soon list.
+  - **Explore** — Real-time search, category filters, and "Eligible Only" toggle ranked live by score, pre-filtered seamlessly from Home shortcuts.
   - **Checker** — Interactive profile builder with sliders and chips that recalculates every match in real time.
   - **Saved** — Bookmark manager and application status tracker (`Saved` → `Preparing` → `Submitted`).
 - **Opportunity Detail Sheet:** Full breakdown of matched vs. missing eligibility criteria, benefits, deadlines, and required documents checklist.
@@ -64,7 +64,8 @@ Because Java, Flutter, and the Android SDK are not installed on the local develo
 
 - **Baseline:** 3 commits
 - **Prompt 1:** 7 commits (config, Android scaffold, design system, data & scoring engine, UI screens, tests, CI/docs)
-- **Current Total:** **10 / 40 commits**
+- **Prompt 2:** 5 commits (home screen redesign with scholarship categories, government services, quick-access options, interactive sheets, tests, docs)
+- **Current Total:** **15 / 40 commits**
 - **Commit #41:** Reserved for the final verified release APK (`apk/Eligia-v1.0.0.apk`).
 
-See [CHANGELOG.md](CHANGELOG.md) and [docs/prompts/prompt-01.md](docs/prompts/prompt-01.md) for details.
+See [CHANGELOG.md](CHANGELOG.md), [docs/prompts/prompt-01.md](docs/prompts/prompt-01.md), and [docs/prompts/prompt-02.md](docs/prompts/prompt-02.md) for details.

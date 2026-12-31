@@ -2,6 +2,19 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
 
+## [0.2.0] — Prompt 2 Home Screen Redesign (2026-12-31)
+
+**Commit progress:** 15 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 commits)
+
+### Added
+- **Home Section Models & Data:** `ScholarshipCategoryItem`, `GovernmentServiceItem`, `QuickAccessItem`, and `HomeSectionsData` with 6 scholarship categories, 6 essential government services, 4 quick-access shortcuts, and a starter document checklist.
+- **Quick-Access Strip:** Interactive 4-tile shortcut grid (`Check Match`, `Saved List`, `Doc Vault`, `Deadlines`).
+- **Scholarship Categories Grid:** Vibrant 2-column tinted category cards with live opportunity counts and one-tap filtered routing to `Explore`.
+- **Government Services Carousel & Detail Sheets:** Service cards (`Income Certificate`, `First-Graduate Cert`, `Bonafide Certificate`, `Bank DBT Linking`, `e-KYC Verification`, `Grievance Redressal`) opening step-by-step application guides with turnaround times, fees, and required documents.
+- **Document Vault Checklist Sheet:** Interactive modal checklist tracking readiness across 8 essential documents.
+- **Live Explore Routing:** Added `filterRequestId` and `initialQuery` support to `ExploreScreen` and `EligiaApp`.
+- **Tests & Docs:** Added `home_sections_test.dart`, `docs/prompts/prompt-02.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.1.0] — Prompt 1 Foundation (2026-12-31)
 
 **Commit progress:** 10 / 40 commits (3 baseline + 7 Prompt 1 commits)
