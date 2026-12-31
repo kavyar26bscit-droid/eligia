@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('Eligia renders Home and navigates across bottom tabs', (tester) async {
-    await tester.pumpWidget(const EligiaApp());
+    await tester.pumpWidget(const EligiaApp(showAuthOnLaunch: false));
     await tester.pumpAndSettle();
 
     expect(find.text('Eligia'), findsOneWidget);

@@ -6,7 +6,7 @@ void main() {
   testWidgets('Home displays quick access, scholarship categories, and govt services', (
     tester,
   ) async {
-    await tester.pumpWidget(const EligiaApp());
+    await tester.pumpWidget(const EligiaApp(showAuthOnLaunch: false));
     await tester.pumpAndSettle();
 
     // Quick Access section
@@ -42,7 +42,7 @@ void main() {
   testWidgets('Doc Vault quick-access opens interactive checklist sheet', (
     tester,
   ) async {
-    await tester.pumpWidget(const EligiaApp());
+    await tester.pumpWidget(const EligiaApp(showAuthOnLaunch: false));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Doc Vault'));

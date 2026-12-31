@@ -3,7 +3,7 @@
 > **Discover what you qualify for.**  
 > **Platform:** Android (Flutter · Material 3)  
 > **Package ID:** `com.eligia.app`  
-> **Status:** In Progress — Prompt 2 Home Screen Complete (**15 / 40 commits**; commit #41 reserved for release APK)
+> **Status:** In Progress — Prompt 3 Authentication Complete (**20 / 40 commits**; commit #41 reserved for release APK)
 
 ---
 
@@ -21,7 +21,7 @@
   - **Checker** — Interactive profile builder with sliders and chips that recalculates every match in real time.
   - **Saved** — Bookmark manager and application status tracker (`Saved` → `Preparing` → `Submitted`).
 - **Opportunity Detail Sheet:** Full breakdown of matched vs. missing eligibility criteria, benefits, deadlines, and required documents checklist.
-- **Offline-First:** Curated catalog of 12 diverse opportunities ready immediately with no sign-in required.
+- **Offline-First Auth & Catalog:** Local email & password **Login** and **Register** pages (salted password hashing, password strength meter, demo account `kavya@eligia.app` / `Eligia123`, Forgot Password flow, Guest mode, and Account Sign-Out sheet), plus 12 curated opportunities ready immediately.
 - **Automated CI APK Builds:** GitHub Actions workflow runs `flutter analyze`, `flutter test`, and builds the release APK on every push.
 
 ---
@@ -65,7 +65,8 @@ Because Java, Flutter, and the Android SDK are not installed on the local develo
 - **Baseline:** 3 commits
 - **Prompt 1:** 7 commits (config, Android scaffold, design system, data & scoring engine, UI screens, tests, CI/docs)
 - **Prompt 2:** 5 commits (home screen redesign with scholarship categories, government services, quick-access options, interactive sheets, tests, docs)
-- **Current Total:** **15 / 40 commits**
+- **Prompt 3:** 5 commits (email & password login/registration, validators, local auth service, account sheet, tests, docs)
+- **Current Total:** **20 / 40 commits**
 - **Commit #41:** Reserved for the final verified release APK (`apk/Eligia-v1.0.0.apk`).
 
-See [CHANGELOG.md](CHANGELOG.md), [docs/prompts/prompt-01.md](docs/prompts/prompt-01.md), and [docs/prompts/prompt-02.md](docs/prompts/prompt-02.md) for details.
+See [CHANGELOG.md](CHANGELOG.md), [docs/prompts/prompt-01.md](docs/prompts/prompt-01.md), [docs/prompts/prompt-02.md](docs/prompts/prompt-02.md), and [docs/prompts/prompt-03.md](docs/prompts/prompt-03.md) for details.

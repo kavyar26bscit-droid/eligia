@@ -2,6 +2,17 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
 
+## [0.3.0] — Prompt 3 User Registration & Login (2026-12-31)
+
+**Commit progress:** 20 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 commits)
+
+### Added
+- **Auth Model & Validators:** `AuthUser`, `AuthResult`, `AuthValidators` (name, email, password complexity, confirm password, and 4-level strength scorer).
+- **Local Auth Service:** `AuthService` with pure-Dart salted iterative hashing (no plaintext passwords stored), duplicate-email detection, password reset simulation, and seeded demo account (`kavya@eligia.app` / `Eligia123`).
+- **Modern Auth Screens:** `LoginScreen` (show/hide password, Use Demo chip, Forgot Password dialog, Continue as Guest) and `RegisterScreen` (live 4-segment `PasswordStrengthBar`, confirm password, terms checkbox).
+- **App Integration:** `EligiaApp` launches into authentication by default (`showAuthOnLaunch: true`), updates profile name upon sign-in/registration, and exposes an Account sheet via the Home AppBar avatar with Sign Out.
+- **Tests & Docs:** Added `test/auth_test.dart`, updated existing widget tests for `showAuthOnLaunch: false`, added `docs/prompts/prompt-03.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.2.0] — Prompt 2 Home Screen Redesign (2026-12-31)
 
 **Commit progress:** 15 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 commits)
