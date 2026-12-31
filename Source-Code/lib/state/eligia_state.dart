@@ -1,31 +1,88 @@
 import 'package:flutter/material.dart';
 
+import '../models/auth_user.dart';
+import '../models/opportunity.dart';
 import '../data/sample_opportunities.dart';
 import '../models/eligibility_result.dart';
-import '../models/opportunity.dart';
 import '../models/user_profile.dart';
+import '../services/auth_service.dart';
 import '../services/eligibility_engine.dart';
 
-/// Shared application state powering all Eligia tabs.
+/// Shared application state powering all Eligia tabs and authentication.
 class EligiaState extends ChangeNotifier {
   EligiaState({
     List<Opportunity>? opportunities,
     UserProfile? initialProfile,
+    AuthService? authService,
   })  : _opportunities = opportunities ?? buildSampleOpportunities(),
-        _profile = initialProfile ?? const UserProfile() {
+        _profile = initialProfile ?? const UserProfile(),
+        _authService = authService ?? AuthService() {
     _savedStatuses['merit-bright-2027'] = ApplicationStatus.preparing;
     _savedStatuses['state-higher-ed-scheme'] = ApplicationStatus.saved;
   }
 
   final List<Opportunity> _opportunities;
+  final AuthService _authService;
   UserProfile _profile;
   ThemeMode _themeMode = ThemeMode.system;
+  bool _guestMode = false;
   final Map<String, ApplicationStatus> _savedStatuses = {};
 
   List<Opportunity> get opportunities => List.unmodifiable(_opportunities);
   UserProfile get profile => _profile;
   ThemeMode get themeMode => _themeMode;
+  AuthUser? get currentUser => _authService.currentUser;
+  bool get isAuthenticated => _authService.isAuthenticated;
+  bool get isGuestMode => _guestMode;
   Map<String, ApplicationStatus> get savedStatuses => Map.unmodifiable(_savedStatuses);
+
+  AuthResult register({
+    required String fullName,
+    required String email,
+    required String password,
+  }) {
+    final result = _authService.register(
+      fullName: fullName,
+      email: email,
+      password: password,
+    );
+    if (result.success && result.user != null) {
+      _guestMode = false;
+      final firstName = result.user!.fullName.split(' ').first;
+      _profile = _profile.copyWith(name: firstName);
+      notifyListeners();
+    }
+    return result;
+  }
+
+  AuthResult login({
+    required String email,
+    required String password,
+  }) {
+    final result = _authService.login(email: email, password: password);
+    if (result.success && result.user != null) {
+      _guestMode = false;
+      final firstName = result.user!.fullName.split(' ').first;
+      _profile = _profile.copyWith(name: firstName);
+      notifyListeners();
+    }
+    return result;
+  }
+
+  AuthResult requestPasswordReset(String email) {
+    return _authService.requestPasswordReset(email);
+  }
+
+  void enterGuestMode() {
+    _guestMode = true;
+    notifyListeners();
+  }
+
+  void logout() {
+    _authService.logout();
+    _guestMode = false;
+    notifyListeners();
+  }
 
   void updateProfile(UserProfile updated) {
     _profile = updated;

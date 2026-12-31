@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'models/opportunity.dart';
+import 'screens/auth/login_screen.dart';
+import 'screens/auth/register_screen.dart';
 import 'screens/checker_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
@@ -9,9 +11,14 @@ import 'state/eligia_state.dart';
 import 'theme/eligia_theme.dart';
 
 class EligiaApp extends StatefulWidget {
-  const EligiaApp({super.key, this.state});
+  const EligiaApp({
+    super.key,
+    this.state,
+    this.showAuthOnLaunch = true,
+  });
 
   final EligiaState? state;
+  final bool showAuthOnLaunch;
 
   @override
   State<EligiaApp> createState() => _EligiaAppState();
@@ -24,12 +31,15 @@ class _EligiaAppState extends State<EligiaApp> {
   OpportunityCategory? _exploreCategory;
   String? _exploreQuery;
   int _exploreFilterRequestId = 0;
+  bool _showingRegister = false;
+  late bool _authDismissed;
 
   @override
   void initState() {
     super.initState();
     _ownsState = widget.state == null;
     _state = widget.state ?? EligiaState();
+    _authDismissed = !widget.showAuthOnLaunch;
   }
 
   @override
@@ -49,17 +59,31 @@ class _EligiaAppState extends State<EligiaApp> {
     });
   }
 
+  void _handleSignOut() {
+    _state.logout();
+    setState(() {
+      _authDismissed = false;
+      _showingRegister = false;
+      _selectedIndex = 0;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: _state,
       builder: (context, _) {
+        final showAuth = !_authDismissed &&
+            !_state.isAuthenticated &&
+            !_state.isGuestMode;
+
         final screens = [
           HomeScreen(
             state: _state,
             onExploreFilter: _openExplore,
             onOpenChecker: () => setState(() => _selectedIndex = 2),
             onOpenSaved: () => setState(() => _selectedIndex = 3),
+            onSignOut: _handleSignOut,
           ),
           ExploreScreen(
             state: _state,
@@ -77,42 +101,66 @@ class _EligiaAppState extends State<EligiaApp> {
           ),
         ];
 
+        final home = showAuth
+            ? (_showingRegister
+                ? RegisterScreen(
+                    state: _state,
+                    onRegistered: () => setState(() {
+                      _authDismissed = true;
+                      _showingRegister = false;
+                    }),
+                    onBackToLogin: () =>
+                        setState(() => _showingRegister = false),
+                  )
+                : LoginScreen(
+                    state: _state,
+                    onAuthenticated: () =>
+                        setState(() => _authDismissed = true),
+                    onOpenRegister: () =>
+                        setState(() => _showingRegister = true),
+                    onContinueAsGuest: () {
+                      _state.enterGuestMode();
+                      setState(() => _authDismissed = true);
+                    },
+                  ))
+            : Scaffold(
+                body: IndexedStack(index: _selectedIndex, children: screens),
+                bottomNavigationBar: NavigationBar(
+                  selectedIndex: _selectedIndex,
+                  onDestinationSelected: (index) =>
+                      setState(() => _selectedIndex = index),
+                  destinations: const [
+                    NavigationDestination(
+                      icon: Icon(Icons.home_outlined),
+                      selectedIcon: Icon(Icons.home_rounded),
+                      label: 'Home',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.explore_outlined),
+                      selectedIcon: Icon(Icons.explore_rounded),
+                      label: 'Explore',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.fact_check_outlined),
+                      selectedIcon: Icon(Icons.fact_check_rounded),
+                      label: 'Checker',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.bookmark_border_rounded),
+                      selectedIcon: Icon(Icons.bookmark_rounded),
+                      label: 'Saved',
+                    ),
+                  ],
+                ),
+              );
+
         return MaterialApp(
           title: 'Eligia',
           debugShowCheckedModeBanner: false,
           theme: EligiaTheme.light,
           darkTheme: EligiaTheme.dark,
           themeMode: _state.themeMode,
-          home: Scaffold(
-            body: IndexedStack(index: _selectedIndex, children: screens),
-            bottomNavigationBar: NavigationBar(
-              selectedIndex: _selectedIndex,
-              onDestinationSelected: (index) =>
-                  setState(() => _selectedIndex = index),
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.home_outlined),
-                  selectedIcon: Icon(Icons.home_rounded),
-                  label: 'Home',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.explore_outlined),
-                  selectedIcon: Icon(Icons.explore_rounded),
-                  label: 'Explore',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.fact_check_outlined),
-                  selectedIcon: Icon(Icons.fact_check_rounded),
-                  label: 'Checker',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.bookmark_border_rounded),
-                  selectedIcon: Icon(Icons.bookmark_rounded),
-                  label: 'Saved',
-                ),
-              ],
-            ),
-          ),
+          home: home,
         );
       },
     );

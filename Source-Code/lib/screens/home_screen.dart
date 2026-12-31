@@ -5,6 +5,7 @@ import '../models/home_section.dart';
 import '../models/opportunity.dart';
 import '../state/eligia_state.dart';
 import '../theme/eligia_colors.dart';
+import '../widgets/auth/account_sheet.dart';
 import '../widgets/home/document_checklist_sheet.dart';
 import '../widgets/home/government_services_section.dart';
 import '../widgets/home/quick_access_section.dart';
@@ -21,12 +22,14 @@ class HomeScreen extends StatefulWidget {
     required this.onExploreFilter,
     required this.onOpenChecker,
     required this.onOpenSaved,
+    this.onSignOut,
   });
 
   final EligiaState state;
   final void Function(OpportunityCategory? category, String? query) onExploreFilter;
   final VoidCallback onOpenChecker;
   final VoidCallback onOpenSaved;
+  final VoidCallback? onSignOut;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -151,7 +154,27 @@ class _HomeScreenState extends State<HomeScreen> {
                 ThemeMode.dark => Icons.dark_mode_rounded,
               }),
             ),
-            const SizedBox(width: 6),
+            Padding(
+              padding: const EdgeInsets.only(right: 10, left: 2),
+              child: GestureDetector(
+                onTap: () => showAccountSheet(
+                  context,
+                  state: state,
+                  onSignOut: widget.onSignOut ?? state.logout,
+                ),
+                child: CircleAvatar(
+                  radius: 16,
+                  backgroundColor: scheme.primaryContainer,
+                  child: Text(
+                    state.currentUser?.initials ?? 'G',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: scheme.onPrimaryContainer,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
         SliverPadding(
