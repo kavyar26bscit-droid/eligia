@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.14.0] — Prompt 14 Application Progress Tracker (2026-12-31)
+
+### Added
+- **Application Progress Tracker:** Updated `ApplicationStatus`, `ApplicationStatusBadge`, `EligiaState`, and `SavedScreen` to track `Pending`, `Submitted`, `Approved`, and `Rejected` statuses with a 4-column summary strip.
+- **Docs:** Added `docs/prompts/prompt-14.md` and updated `CHANGELOG.md`.
+
 ## [0.13.0] — Prompt 13 Eligibility Percentage Indicator (2026-12-31)
 
 ### Added
