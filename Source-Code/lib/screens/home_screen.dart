@@ -13,6 +13,7 @@ import '../widgets/home/scholarship_categories_section.dart';
 import '../widgets/home/service_detail_sheet.dart';
 import '../widgets/opportunity_card.dart';
 import '../widgets/score_ring.dart';
+import 'dashboard_screen.dart';
 import 'opportunity_detail_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -326,6 +327,63 @@ class _HomeScreenState extends State<HomeScreen> {
               QuickAccessSection(
                 items: HomeSectionsData.quickAccessItems,
                 onItemTap: _handleQuickAccess,
+              ),
+              const SizedBox(height: 16),
+
+              // Scholarships & Recommendations Dashboard Card
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => DashboardScreen(state: state),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: scheme.primaryContainer,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            Icons.dashboard_customize_rounded,
+                            color: scheme.onPrimaryContainer,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Scholarships Dashboard',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'View available scholarships & personalized picks',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                          color: scheme.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(height: 24),
 
