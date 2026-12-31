@@ -1,6 +1,12 @@
 # Changelog
 
-All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
+All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
+
+## [0.8.0] — Prompt 8 Scholarship Recommendation System (2026-12-31)
+
+### Added
+- **Home Suggested Scholarships:** Added a **Suggested Scholarships** section on `HomeScreen` powered by `RecommendationEngine`, displaying match percentage badges, personalized reason summaries, and direct navigation to `DashboardScreen` or `showOpportunityDetailSheet`.
+- **Docs:** Added `docs/prompts/prompt-08.md` and updated `CHANGELOG.md`.
 
 ## [0.7.0] — Prompt 7 Automatic Eligibility Checker (2026-12-31)
 
