@@ -3,7 +3,7 @@
 > **Discover what you qualify for.**  
 > **Platform:** Android (Flutter · Material 3)  
 > **Package ID:** `com.eligia.app`  
-> **Status:** In Progress — Prompt 3 Authentication Complete (**20 / 40 commits**; commit #41 reserved for release APK)
+> **Status:** In Progress — Prompt 4 Student Profile Complete (**25 / 40 commits**; commit #41 reserved for release APK)
 
 ---
 
@@ -15,11 +15,12 @@
 - **Modern Material 3 UI:** Royal Indigo + Emerald + Amber palette with crisp rounded cards, subtle borders, custom gradient hero banner, and animated circular match score rings.
 - **Full Light & Dark Theme:** Automatic system theme support plus an in-app cycle toggle (System / Light / Dark).
 - **Live Eligibility Scoring Engine:** Deterministic rule-based scoring (`EligibilityEngine`) evaluating education level, annual family income, age range, minimum academic score, and interest tags.
-- **4 Core Screens:**
+- **5 Core Screens:**
   - **Home** — Eligibility readiness hero card, 4-tile **Quick Access** strip (`Check Match`, `Saved List`, `Doc Vault`, `Deadlines`), 2-column **Scholarship Categories** grid with live counts, **Government Services** carousel with step-by-step detail sheets, quick stats, top matches carousel, and closing-soon list.
   - **Explore** — Real-time search, category filters, and "Eligible Only" toggle ranked live by score, pre-filtered seamlessly from Home shortcuts.
   - **Checker** — Interactive profile builder with sliders and chips that recalculates every match in real time.
   - **Saved** — Bookmark manager and application status tracker (`Saved` → `Preparing` → `Submitted`).
+  - **Profile** — Dedicated **Student Profile** editor with name, age stepper, education level, institution, course, year of study, academic score, annual family income presets, and full location details (state, city, district, PIN code) plus live completeness bar.
 - **Opportunity Detail Sheet:** Full breakdown of matched vs. missing eligibility criteria, benefits, deadlines, and required documents checklist.
 - **Offline-First Auth & Catalog:** Local email & password **Login** and **Register** pages (salted password hashing, password strength meter, demo account `kavya@eligia.app` / `Eligia123`, Forgot Password flow, Guest mode, and Account Sign-Out sheet), plus 12 curated opportunities ready immediately.
 - **Automated CI APK Builds:** GitHub Actions workflow runs `flutter analyze`, `flutter test`, and builds the release APK on every push.
@@ -66,7 +67,8 @@ Because Java, Flutter, and the Android SDK are not installed on the local develo
 - **Prompt 1:** 7 commits (config, Android scaffold, design system, data & scoring engine, UI screens, tests, CI/docs)
 - **Prompt 2:** 5 commits (home screen redesign with scholarship categories, government services, quick-access options, interactive sheets, tests, docs)
 - **Prompt 3:** 5 commits (email & password login/registration, validators, local auth service, account sheet, tests, docs)
-- **Current Total:** **20 / 40 commits**
+- **Prompt 4:** 5 commits (student profile page with name, age, education, income, location, Profile tab, tests, docs)
+- **Current Total:** **25 / 40 commits**
 - **Commit #41:** Reserved for the final verified release APK (`apk/Eligia-v1.0.0.apk`).
 
-See [CHANGELOG.md](CHANGELOG.md), [docs/prompts/prompt-01.md](docs/prompts/prompt-01.md), [docs/prompts/prompt-02.md](docs/prompts/prompt-02.md), and [docs/prompts/prompt-03.md](docs/prompts/prompt-03.md) for details.
+See [CHANGELOG.md](CHANGELOG.md) and [docs/prompts/](docs/prompts/) for details.

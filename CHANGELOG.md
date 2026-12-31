@@ -2,6 +2,16 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
 
+## [0.4.0] — Prompt 4 Student Profile Page (2026-12-31)
+
+**Commit progress:** 25 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 + 5 Prompt 4 commits)
+
+### Added
+- **Expanded `UserProfile` & Presets:** Added `institution`, `course`, `yearOfStudy`, `city`, `district`, `postalCode`, `firstName`, `initials`, `formattedLocation`, and `completionPercent`, plus `ProfileOptions` (states, years of study, income presets).
+- **Student Profile Screen & Widgets:** Added `StudentProfileScreen`, `ProfileHeroCard` (with live completeness progress bar), `ProfileSectionCard`, and `ProfileDropdownField` covering **Personal** (name, age stepper), **Education** (level, institution, course, year, percentage slider), **Income** (INR input + preset chips), and **Location** (state, city, district, 6-digit PIN).
+- **Navigation Integration:** Added a 5th `Profile` tab to the bottom `NavigationBar`, updated `HomeScreen` hero subtitle to display location, and added an `Edit Student Profile` shortcut inside the Account sheet.
+- **Tests & Docs:** Added `test/profile_screen_test.dart`, updated `test/widget_test.dart`, added `docs/prompts/prompt-04.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.3.0] — Prompt 3 User Registration & Login (2026-12-31)
 
 **Commit progress:** 20 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 commits)
