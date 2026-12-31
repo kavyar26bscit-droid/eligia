@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.9.0] — Prompt 9 Scholarship Details & Application Links (2026-12-31)
+
+### Added
+- **Application Link Card:** Added an **Application Link** section with portal name, URL, and one-tap clipboard copy inside `showOpportunityDetailSheet` alongside benefits, eligibility criteria, deadlines, and required documents.
+- **Docs:** Added `docs/prompts/prompt-09.md` and updated `CHANGELOG.md`.
+
 ## [0.8.0] — Prompt 8 Scholarship Recommendation System (2026-12-31)
 
 ### Added
