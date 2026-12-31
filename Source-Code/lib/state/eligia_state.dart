@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../data/database/eligia_database_schema.dart';
+import '../data/database/secure_local_database.dart';
 import '../l10n/app_strings.dart';
 import '../models/auth_user.dart';
 import '../models/opportunity.dart';
@@ -16,15 +18,20 @@ class EligiaState extends ChangeNotifier {
     List<Opportunity>? opportunities,
     UserProfile? initialProfile,
     AuthService? authService,
+    EligiaBackendRepository? repository,
   })  : _opportunities = opportunities ?? buildSampleOpportunities(),
         _profile = initialProfile ?? const UserProfile(),
-        _authService = authService ?? AuthService() {
+        _authService = authService ?? AuthService(),
+        _repository = repository ?? SecureLocalDatabase() {
     _savedStatuses['merit-bright-2027'] = ApplicationStatus.submitted;
     _savedStatuses['state-higher-ed-scheme'] = ApplicationStatus.pending;
+    _seedRepository();
   }
 
   final List<Opportunity> _opportunities;
   final AuthService _authService;
+  final EligiaBackendRepository _repository;
+  SyncSnapshot? _lastSyncSnapshot;
   UserProfile _profile;
   ThemeMode _themeMode = ThemeMode.system;
   AppLanguage _language = AppLanguage.en;
@@ -61,26 +68,69 @@ class EligiaState extends ChangeNotifier {
   List<UploadedDocument> get uploadedDocuments =>
       List.unmodifiable(_uploadedDocuments);
 
+  String get _activeUserId => _authService.currentUser?.id ?? 'guest-local';
+  String get backendLabel => _repository.backendLabel;
+  SyncSnapshot? get lastSyncSnapshot => _lastSyncSnapshot;
+
+  Future<void> _seedRepository() async {
+    await _repository.saveScholarships(_opportunities);
+    await _repository.saveProfile(_activeUserId, _profile);
+    for (final entry in _savedStatuses.entries) {
+      await _repository.saveApplicationStatus(
+        userId: _activeUserId,
+        scholarshipId: entry.key,
+        status: entry.value,
+      );
+    }
+    for (final doc in _uploadedDocuments) {
+      await _repository.saveDocument(_activeUserId, doc);
+    }
+    _lastSyncSnapshot = await _repository.syncAll();
+  }
+
+  Future<SyncSnapshot> syncWithBackend() async {
+    await _repository.saveProfile(_activeUserId, _profile);
+    await _repository.saveScholarships(_opportunities);
+    for (final entry in _savedStatuses.entries) {
+      await _repository.saveApplicationStatus(
+        userId: _activeUserId,
+        scholarshipId: entry.key,
+        status: entry.value,
+      );
+    }
+    for (final doc in _uploadedDocuments) {
+      await _repository.saveDocument(_activeUserId, doc);
+    }
+    final snapshot = await _repository.syncAll();
+    _lastSyncSnapshot = snapshot;
+    notifyListeners();
+    return snapshot;
+  }
+
+  Future<String> exportUserBackupJson() {
+    return _repository.exportEncryptedSnapshotJson(_activeUserId);
+  }
+
   void uploadDocument({
     required String title,
     required String fileName,
     String fileSizeLabel = '512 KB',
   }) {
-    _uploadedDocuments.insert(
-      0,
-      UploadedDocument(
-        id: 'doc-${DateTime.now().millisecondsSinceEpoch}',
-        title: title.trim(),
-        fileName: fileName.trim(),
-        fileSizeLabel: fileSizeLabel,
-        uploadedAt: DateTime.now(),
-      ),
+    final doc = UploadedDocument(
+      id: 'doc-${DateTime.now().millisecondsSinceEpoch}',
+      title: title.trim(),
+      fileName: fileName.trim(),
+      fileSizeLabel: fileSizeLabel,
+      uploadedAt: DateTime.now(),
     );
+    _uploadedDocuments.insert(0, doc);
+    _repository.saveDocument(_activeUserId, doc);
     notifyListeners();
   }
 
   void removeDocument(String id) {
     _uploadedDocuments.removeWhere((d) => d.id == id);
+    _repository.removeDocument(_activeUserId, id);
     notifyListeners();
   }
 
@@ -134,6 +184,7 @@ class EligiaState extends ChangeNotifier {
 
   void updateProfile(UserProfile updated) {
     _profile = updated;
+    _repository.saveProfile(_activeUserId, updated);
     notifyListeners();
   }
 
@@ -200,24 +251,40 @@ class EligiaState extends ChangeNotifier {
   void toggleSaved(String opportunityId) {
     if (_savedStatuses.containsKey(opportunityId)) {
       _savedStatuses.remove(opportunityId);
+      _repository.removeApplication(
+        userId: _activeUserId,
+        scholarshipId: opportunityId,
+      );
     } else {
       _savedStatuses[opportunityId] = ApplicationStatus.pending;
+      _repository.saveApplicationStatus(
+        userId: _activeUserId,
+        scholarshipId: opportunityId,
+        status: ApplicationStatus.pending,
+      );
     }
     notifyListeners();
   }
 
   void setApplicationStatus(String opportunityId, ApplicationStatus status) {
     _savedStatuses[opportunityId] = status;
+    _repository.saveApplicationStatus(
+      userId: _activeUserId,
+      scholarshipId: opportunityId,
+      status: status,
+    );
     notifyListeners();
   }
 
   void cycleApplicationStatus(String opportunityId) {
     final current = _savedStatuses[opportunityId];
-    if (current == null) {
-      _savedStatuses[opportunityId] = ApplicationStatus.pending;
-    } else {
-      _savedStatuses[opportunityId] = current.next;
-    }
+    final next = current == null ? ApplicationStatus.pending : current.next;
+    _savedStatuses[opportunityId] = next;
+    _repository.saveApplicationStatus(
+      userId: _activeUserId,
+      scholarshipId: opportunityId,
+      status: next,
+    );
     notifyListeners();
   }
 

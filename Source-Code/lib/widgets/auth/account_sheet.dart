@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
 import '../../state/eligia_state.dart';
+import '../backend_status_sheet.dart';
 
 /// Account profile / sign-out sheet launched from the Home AppBar avatar.
 void showAccountSheet(
@@ -133,6 +134,15 @@ void showAccountSheet(
               ),
               const SizedBox(height: 10),
             ],
+            OutlinedButton.icon(
+              onPressed: () {
+                Navigator.of(sheetContext).pop();
+                showBackendStatusSheet(context, state: state);
+              },
+              icon: const Icon(Icons.storage_rounded),
+              label: const Text('Backend & Database Status'),
+            ),
+            const SizedBox(height: 10),
             FilledButton.icon(
               onPressed: () {
                 Navigator.of(sheetContext).pop();
