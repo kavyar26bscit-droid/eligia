@@ -17,6 +17,7 @@ import '../widgets/opportunity_card.dart';
 import '../widgets/score_ring.dart';
 import 'assistant_screen.dart';
 import 'dashboard_screen.dart';
+import 'government_services_screen.dart';
 import 'opportunity_detail_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -518,9 +519,13 @@ class _HomeScreenState extends State<HomeScreen> {
               // Government Services
               _SectionHeader(
                 title: 'Government Services',
-                subtitle: 'Certificates & portals you need to apply',
-                actionLabel: 'Checklist',
-                onAction: () => showDocumentChecklistSheet(context),
+                subtitle: 'Certificates & schemes you need to apply',
+                actionLabel: 'See all',
+                onAction: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => GovernmentServicesScreen(state: state),
+                  ),
+                ),
               ),
               const SizedBox(height: 12),
               GovernmentServicesSection(
