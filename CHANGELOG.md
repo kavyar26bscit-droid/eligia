@@ -2,6 +2,16 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with commit **#41** reserved for the final verified release APK).
 
+## [0.5.0] — Prompt 5 Scholarships & Recommendations Dashboard (2026-12-31)
+
+**Commit progress:** 30 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 + 5 Prompt 4 + 5 Prompt 5 commits)
+
+### Added
+- **Recommendation Engine:** `RecommendationEngine` ranks opportunities for the current `UserProfile` and generates human-readable match reasons (education, income, focus overlap, deadline urgency).
+- **Dashboard Screen:** `DashboardScreen` featuring a KPI summary strip (Available, Eligible, Avg Score), **Personalized Recommendations** cards with `ScoreRing` and reason pills, and **Available Scholarships & Programs** with `All` / `Eligible Only` / `Closing Soon` filters.
+- **Home Integration:** Added a **Scholarships Dashboard** card on `HomeScreen` that pushes `DashboardScreen`.
+- **Tests & Docs:** Added `test/dashboard_test.dart`, `docs/prompts/prompt-05.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.4.0] — Prompt 4 Student Profile Page (2026-12-31)
 
 **Commit progress:** 25 / 40 commits (3 baseline + 7 Prompt 1 + 5 Prompt 2 + 5 Prompt 3 + 5 Prompt 4 commits)
