@@ -2,6 +2,13 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.22.0] — Prompt 22 Admin Dashboard (CRUD) (2026-12-31)
+
+### Added
+- **Admin Dashboard:** Added `AdminDashboardScreen` with live KPI strip, search filter, modal **Add / Edit Scholarship** editor form, and delete confirmation dialog backed by `EligiaState` CRUD (`addOpportunity`, `updateOpportunity`, `deleteOpportunity`).
+- **Navigation:** Added an **Admin Dashboard** shortcut in `AccountSheet`.
+- **Tests & Docs:** Added `test/admin_dashboard_test.dart`, `docs/prompts/prompt-22.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.21.0] — Prompt 21 Secure Backend & Database Integration (2026-12-31)
 
 ### Added
