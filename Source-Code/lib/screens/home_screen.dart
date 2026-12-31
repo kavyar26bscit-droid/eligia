@@ -20,6 +20,7 @@ import 'assistant_screen.dart';
 import 'dashboard_screen.dart';
 import 'document_vault_screen.dart';
 import 'government_services_screen.dart';
+import 'notifications_screen.dart';
 import 'opportunity_detail_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -175,6 +176,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   color: scheme.primary,
                   fontWeight: FontWeight.w800,
                 ),
+              ),
+            ),
+            IconButton(
+              tooltip: 'Notifications',
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => NotificationsScreen(state: state),
+                ),
+              ),
+              icon: Badge(
+                isLabelVisible: state.unreadNotificationCount > 0,
+                label: Text('${state.unreadNotificationCount}'),
+                child: const Icon(Icons.notifications_outlined),
               ),
             ),
             IconButton(
