@@ -22,6 +22,8 @@ class _EligiaAppState extends State<EligiaApp> {
   late final bool _ownsState;
   int _selectedIndex = 0;
   OpportunityCategory? _exploreCategory;
+  String? _exploreQuery;
+  int _exploreFilterRequestId = 0;
 
   @override
   void initState() {
@@ -38,9 +40,11 @@ class _EligiaAppState extends State<EligiaApp> {
     super.dispose();
   }
 
-  void _openExplore([OpportunityCategory? category]) {
+  void _openExplore([OpportunityCategory? category, String? query]) {
     setState(() {
       _exploreCategory = category;
+      _exploreQuery = query;
+      _exploreFilterRequestId++;
       _selectedIndex = 1;
     });
   }
@@ -53,12 +57,15 @@ class _EligiaAppState extends State<EligiaApp> {
         final screens = [
           HomeScreen(
             state: _state,
-            onExploreCategory: _openExplore,
+            onExploreFilter: _openExplore,
             onOpenChecker: () => setState(() => _selectedIndex = 2),
+            onOpenSaved: () => setState(() => _selectedIndex = 3),
           ),
           ExploreScreen(
             state: _state,
             initialCategory: _exploreCategory,
+            initialQuery: _exploreQuery,
+            filterRequestId: _exploreFilterRequestId,
           ),
           CheckerScreen(
             state: _state,

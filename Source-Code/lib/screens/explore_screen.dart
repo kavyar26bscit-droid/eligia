@@ -10,10 +10,14 @@ class ExploreScreen extends StatefulWidget {
     super.key,
     required this.state,
     this.initialCategory,
+    this.initialQuery,
+    this.filterRequestId = 0,
   });
 
   final EligiaState state;
   final OpportunityCategory? initialCategory;
+  final String? initialQuery;
+  final int filterRequestId;
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -28,13 +32,18 @@ class _ExploreScreenState extends State<ExploreScreen> {
   void initState() {
     super.initState();
     _selectedCategory = widget.initialCategory;
+    if (widget.initialQuery != null && widget.initialQuery!.isNotEmpty) {
+      _searchController.text = widget.initialQuery!;
+    }
   }
 
   @override
   void didUpdateWidget(covariant ExploreScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.initialCategory != oldWidget.initialCategory) {
+    if (widget.filterRequestId != oldWidget.filterRequestId) {
       _selectedCategory = widget.initialCategory;
+      _eligibleOnly = false;
+      _searchController.text = widget.initialQuery ?? '';
     }
   }
 
