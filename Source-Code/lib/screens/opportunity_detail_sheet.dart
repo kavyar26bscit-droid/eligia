@@ -1,0 +1,276 @@
+import 'package:flutter/material.dart';
+
+import '../models/opportunity.dart';
+import '../state/eligia_state.dart';
+import '../widgets/score_ring.dart';
+import '../widgets/status_badge.dart';
+
+void showOpportunityDetailSheet(
+  BuildContext context, {
+  required Opportunity opportunity,
+  required EligiaState state,
+}) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
+    showDragHandle: true,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+    ),
+    builder: (context) {
+      return ListenableBuilder(
+        listenable: state,
+        builder: (context, _) {
+          final theme = Theme.of(context);
+          final scheme = theme.colorScheme;
+          final result = state.evaluate(opportunity);
+          final isSaved = state.isSaved(opportunity.id);
+          final status = state.statusOf(opportunity.id);
+          final daysLeft = opportunity.daysRemaining;
+
+          return DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.78,
+            minChildSize: 0.5,
+            maxChildSize: 0.94,
+            builder: (context, controller) {
+              return Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      controller: controller,
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    opportunity.category.label.toUpperCase(),
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: scheme.primary,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.9,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    opportunity.title,
+                                    style: theme.textTheme.headlineSmall,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    opportunity.provider,
+                                    style: theme.textTheme.bodyMedium?.copyWith(
+                                      color: scheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            ScoreRing(
+                              score: result.score,
+                              size: 74,
+                              strokeWidth: 7,
+                              progressColor: result.isEligible
+                                  ? scheme.secondary
+                                  : scheme.primary,
+                              label: 'match',
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            MatchTierBadge(tier: result.tier, score: result.score),
+                            if (status != null) ApplicationStatusBadge(status: status),
+                            Chip(
+                              avatar: Icon(
+                                Icons.public_rounded,
+                                size: 16,
+                                color: scheme.onSurfaceVariant,
+                              ),
+                              label: Text(opportunity.criteria.regionLabel),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Container(
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: scheme.primaryContainer.withValues(alpha: 0.55),
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Estimated Benefit',
+                                      style: theme.textTheme.labelSmall?.copyWith(
+                                        color: scheme.onPrimaryContainer,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    Text(
+                                      opportunity.benefitHighlight,
+                                      style: theme.textTheme.titleMedium?.copyWith(
+                                        color: scheme.onPrimaryContainer,
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    'Deadline',
+                                    style: theme.textTheme.labelSmall?.copyWith(
+                                      color: scheme.onPrimaryContainer,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    daysLeft <= 0 ? 'Due today' : '$daysLeft days left',
+                                    style: theme.textTheme.titleSmall?.copyWith(
+                                      color: scheme.onPrimaryContainer,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text('Overview', style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 6),
+                        Text(
+                          opportunity.summary,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text('Eligibility Breakdown', style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 10),
+                        ...result.matchedCriteria.map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  Icons.check_circle_rounded,
+                                  size: 18,
+                                  color: scheme.secondary,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(child: Text(item)),
+                              ],
+                            ),
+                          ),
+                        ),
+                        ...result.unmatchedCriteria.map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  Icons.error_outline_rounded,
+                                  size: 18,
+                                  color: scheme.tertiary,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(child: Text(item)),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text('Required Documents', style: theme.textTheme.titleMedium),
+                        const SizedBox(height: 10),
+                        ...opportunity.documents.map(
+                          (doc) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Icon(
+                                  Icons.description_outlined,
+                                  size: 18,
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(child: Text(doc)),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: () => state.toggleSaved(opportunity.id),
+                            icon: Icon(
+                              isSaved
+                                  ? Icons.bookmark_rounded
+                                  : Icons.bookmark_border_rounded,
+                            ),
+                            label: Text(isSaved ? 'Saved' : 'Save'),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          flex: 2,
+                          child: FilledButton.icon(
+                            onPressed: () {
+                              state.cycleApplicationStatus(opportunity.id);
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  behavior: SnackBarBehavior.floating,
+                                  content: Text(
+                                    'Status updated to '
+                                    '${state.statusOf(opportunity.id)?.label ?? "Saved"}',
+                                  ),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.track_changes_rounded),
+                            label: Text(
+                              status == null
+                                  ? 'Start Tracking'
+                                  : 'Mark ${status.next.label}',
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            },
+          );
+        },
+      );
+    },
+  );
+}
