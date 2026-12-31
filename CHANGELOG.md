@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.15.0] — Prompt 15 Deadline Reminder System (2026-12-31)
+
+### Added
+- **Deadline Reminder System:** Added `DeadlineReminderService`, per-scholarship reminder toggles in `EligiaState`, a **Deadline Reminders** alert banner on `HomeScreen`, and a **Remind Me / Reminder On** chip in `showOpportunityDetailSheet`.
+- **Docs:** Added `docs/prompts/prompt-15.md` and updated `CHANGELOG.md`.
+
 ## [0.14.0] — Prompt 14 Application Progress Tracker (2026-12-31)
 
 ### Added
