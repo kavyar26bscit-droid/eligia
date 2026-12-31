@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.24.0] — Prompt 24 Saved Scholarships & Favorites (2026-12-31)
+
+### Added
+- **Favorites & Saved Filtering:** Added `isFavorite` / `toggleFavorite` in `EligiaState` and upgraded `SavedScreen` with a search bar, `All` / `Favorites` / status filter chips, and star favorite toggles on each bookmarked card.
+- **Tests & Docs:** Added `test/saved_screen_test.dart`, `docs/prompts/prompt-24.md`, and updated `CHANGELOG.md`.
+
 ## [0.23.0] — Prompt 23 Notifications Center (2026-12-31)
 
 ### Added
