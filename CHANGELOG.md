@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.18.0] — Prompt 18 Secure Document Upload & Vault (2026-12-31)
+
+### Added
+- **Document Upload & Vault:** Added `UploadedDocument`, `EligiaState` document management, and `DocumentVaultScreen` for uploading and managing required scholarship documents securely on-device.
+- **Docs:** Added `docs/prompts/prompt-18.md` and updated `CHANGELOG.md`.
+
 ## [0.17.0] — Prompt 17 Step-by-Step Application Guide (2026-12-31)
 
 ### Added
