@@ -27,6 +27,7 @@ class EligiaState extends ChangeNotifier {
   ThemeMode _themeMode = ThemeMode.system;
   bool _guestMode = false;
   final Map<String, ApplicationStatus> _savedStatuses = {};
+  final Map<String, Set<String>> _checkedDocuments = {};
 
   List<Opportunity> get opportunities => List.unmodifiable(_opportunities);
   UserProfile get profile => _profile;
@@ -106,6 +107,24 @@ class EligiaState extends ChangeNotifier {
   }
 
   bool isSaved(String opportunityId) => _savedStatuses.containsKey(opportunityId);
+
+  bool isDocumentChecked(String opportunityId, String document) {
+    return _checkedDocuments[opportunityId]?.contains(document) ?? false;
+  }
+
+  int checkedDocumentCount(String opportunityId) {
+    return _checkedDocuments[opportunityId]?.length ?? 0;
+  }
+
+  void toggleDocumentChecked(String opportunityId, String document) {
+    final docs = _checkedDocuments.putIfAbsent(opportunityId, () => <String>{});
+    if (docs.contains(document)) {
+      docs.remove(document);
+    } else {
+      docs.add(document);
+    }
+    notifyListeners();
+  }
 
   ApplicationStatus? statusOf(String opportunityId) => _savedStatuses[opportunityId];
 

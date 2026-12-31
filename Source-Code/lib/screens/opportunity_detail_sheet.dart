@@ -201,25 +201,62 @@ void showOpportunityDetailSheet(
                           ),
                         ),
                         const SizedBox(height: 20),
-                        Text('Required Documents', style: theme.textTheme.titleMedium),
-                        const SizedBox(height: 10),
-                        ...opportunity.documents.map(
-                          (doc) => Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Icon(
-                                  Icons.description_outlined,
-                                  size: 18,
-                                  color: scheme.onSurfaceVariant,
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(child: Text(doc)),
-                              ],
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'Required Documents',
+                                style: theme.textTheme.titleMedium,
+                              ),
                             ),
+                            Text(
+                              '${state.checkedDocumentCount(opportunity.id)} / ${opportunity.documents.length} ready',
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: scheme.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(999),
+                          child: LinearProgressIndicator(
+                            value: opportunity.documents.isEmpty
+                                ? 0
+                                : state.checkedDocumentCount(opportunity.id) /
+                                    opportunity.documents.length,
+                            minHeight: 6,
+                            backgroundColor: scheme.surfaceContainerHighest,
+                            color: scheme.secondary,
                           ),
                         ),
+                        const SizedBox(height: 6),
+                        ...opportunity.documents.map((doc) {
+                          final checked =
+                              state.isDocumentChecked(opportunity.id, doc);
+                          return CheckboxListTile(
+                            value: checked,
+                            dense: true,
+                            contentPadding: EdgeInsets.zero,
+                            controlAffinity: ListTileControlAffinity.leading,
+                            title: Text(
+                              doc,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                decoration: checked
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                                color: checked
+                                    ? scheme.onSurfaceVariant
+                                    : scheme.onSurface,
+                              ),
+                            ),
+                            onChanged: (_) => state.toggleDocumentChecked(
+                              opportunity.id,
+                              doc,
+                            ),
+                          );
+                        }),
                         const SizedBox(height: 20),
                         Text('Application Link', style: theme.textTheme.titleMedium),
                         const SizedBox(height: 10),
