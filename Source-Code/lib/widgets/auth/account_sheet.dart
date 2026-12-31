@@ -7,6 +7,7 @@ void showAccountSheet(
   BuildContext context, {
   required EligiaState state,
   required VoidCallback onSignOut,
+  VoidCallback? onEditProfile,
 }) {
   showModalBottomSheet<void>(
     context: context,
@@ -91,6 +92,17 @@ void showAccountSheet(
               ),
             ),
             const SizedBox(height: 18),
+            if (onEditProfile != null) ...[
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(sheetContext).pop();
+                  onEditProfile();
+                },
+                icon: const Icon(Icons.person_outline_rounded),
+                label: const Text('Edit Student Profile'),
+              ),
+              const SizedBox(height: 10),
+            ],
             FilledButton.icon(
               onPressed: () {
                 Navigator.of(sheetContext).pop();

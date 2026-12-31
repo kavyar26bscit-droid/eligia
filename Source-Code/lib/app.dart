@@ -6,6 +6,7 @@ import 'screens/auth/register_screen.dart';
 import 'screens/checker_screen.dart';
 import 'screens/explore_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/saved_screen.dart';
 import 'state/eligia_state.dart';
 import 'theme/eligia_theme.dart';
@@ -83,6 +84,7 @@ class _EligiaAppState extends State<EligiaApp> {
             onExploreFilter: _openExplore,
             onOpenChecker: () => setState(() => _selectedIndex = 2),
             onOpenSaved: () => setState(() => _selectedIndex = 3),
+            onOpenProfile: () => setState(() => _selectedIndex = 4),
             onSignOut: _handleSignOut,
           ),
           ExploreScreen(
@@ -98,6 +100,9 @@ class _EligiaAppState extends State<EligiaApp> {
           SavedScreen(
             state: _state,
             onExplore: () => _openExplore(),
+          ),
+          StudentProfileScreen(
+            state: _state,
           ),
         ];
 
@@ -149,6 +154,11 @@ class _EligiaAppState extends State<EligiaApp> {
                       icon: Icon(Icons.bookmark_border_rounded),
                       selectedIcon: Icon(Icons.bookmark_rounded),
                       label: 'Saved',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.person_outline_rounded),
+                      selectedIcon: Icon(Icons.person_rounded),
+                      label: 'Profile',
                     ),
                   ],
                 ),

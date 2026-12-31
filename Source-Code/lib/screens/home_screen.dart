@@ -22,6 +22,7 @@ class HomeScreen extends StatefulWidget {
     required this.onExploreFilter,
     required this.onOpenChecker,
     required this.onOpenSaved,
+    this.onOpenProfile,
     this.onSignOut,
   });
 
@@ -29,6 +30,7 @@ class HomeScreen extends StatefulWidget {
   final void Function(OpportunityCategory? category, String? query) onExploreFilter;
   final VoidCallback onOpenChecker;
   final VoidCallback onOpenSaved;
+  final VoidCallback? onOpenProfile;
   final VoidCallback? onSignOut;
 
   @override
@@ -161,6 +163,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   context,
                   state: state,
                   onSignOut: widget.onSignOut ?? state.logout,
+                  onEditProfile: widget.onOpenProfile,
                 ),
                 child: CircleAvatar(
                   radius: 16,
@@ -183,7 +186,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               // Greeting
               Text(
-                'Hello, ${state.profile.name} 👋',
+                'Hello, ${state.profile.firstName} 👋',
                 style: theme.textTheme.headlineMedium,
               ),
               const SizedBox(height: 4),
@@ -255,8 +258,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               const SizedBox(height: 4),
                               Text(
                                 '${state.profile.educationLevel.label} · '
-                                '${state.profile.academicScore.toStringAsFixed(0)}% score · '
-                                '${state.savedOpportunities.length} saved',
+                                '${state.profile.formattedLocation}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: Colors.white.withValues(alpha: 0.88),
                                 ),
