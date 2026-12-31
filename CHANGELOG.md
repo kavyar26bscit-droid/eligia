@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.13.0] — Prompt 13 Eligibility Percentage Indicator (2026-12-31)
+
+### Added
+- **Eligibility Percentage Indicator:** Added a color-coded linear match percentage bar and `X% match` label to `OpportunityCard`, complementing the circular `ScoreRing` in `DashboardScreen` and `OpportunityDetailSheet`.
+- **Docs:** Added `docs/prompts/prompt-13.md` and updated `CHANGELOG.md`.
+
 ## [0.12.0] — Prompt 12 Per-Scholarship Document Checklist (2026-12-31)
 
 ### Added
