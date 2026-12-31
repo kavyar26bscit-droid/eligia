@@ -5,6 +5,7 @@ import '../models/opportunity.dart';
 import '../state/eligia_state.dart';
 import '../widgets/home/service_detail_sheet.dart';
 import '../widgets/opportunity_card.dart';
+import 'nearby_centres_screen.dart';
 import 'opportunity_detail_sheet.dart';
 
 enum _ServiceTab {
@@ -60,6 +61,40 @@ class _GovernmentServicesScreenState extends State<GovernmentServicesScreen> {
             'Step-by-step guides for essential certificates and active welfare schemes.',
             style: theme.textTheme.bodySmall?.copyWith(
               color: scheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 14),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            color: scheme.primaryContainer.withValues(alpha: 0.55),
+            child: ListTile(
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => NearbyCentresScreen(state: widget.state),
+                ),
+              ),
+              leading: Icon(
+                Icons.location_on_rounded,
+                color: scheme.onPrimaryContainer,
+              ),
+              title: Text(
+                'Find Nearby Service Centres',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: scheme.onPrimaryContainer,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              subtitle: Text(
+                'Locate e-Sevai, Tahsildar & Bank DBT centres near ${widget.state.profile.city}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: scheme.onPrimaryContainer,
+                ),
+              ),
+              trailing: Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 16,
+                color: scheme.onPrimaryContainer,
+              ),
             ),
           ),
           const SizedBox(height: 14),
