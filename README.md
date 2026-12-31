@@ -26,6 +26,7 @@
 - **Multilingual UI (English & Tamil):** One-tap language toggle (**EN / தமிழ்**) in the Home AppBar and Account sheet, powered by `lib/l10n/app_strings.dart`.
 - **Secure Backend & Database Layer:** Relational schema (`student_profiles`, `scholarships`, `applications`, `uploaded_documents`) and swappable `EligiaBackendRepository` / `SecureLocalDatabase` with integrity checksums, live sync status sheet, and snapshot export.
 - **Admin Dashboard (CRUD):** Built-in administrator console to add, edit, and delete scholarship listings in real time with KPI counts and confirmation dialogs.
+- **Notifications Center:** In-app notification bell with live unread badge informing students about new scholarships, application status changes, and closing-soon deadlines.
 - **Automated CI APK Builds:** GitHub Actions workflow runs `flutter analyze`, `flutter test`, and builds the release APK on every push.
 
 ---

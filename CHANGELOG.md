@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.23.0] — Prompt 23 Notifications Center (2026-12-31)
+
+### Added
+- **In-App Notifications:** Added `AppNotification`, automatic notification triggers in `EligiaState` for new scholarships and application updates, `NotificationsScreen` with filter chips and **Mark all read**, and a live unread bell badge on `HomeScreen`.
+- **Tests & Docs:** Added `test/notifications_test.dart`, `docs/prompts/prompt-23.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.22.0] — Prompt 22 Admin Dashboard (CRUD) (2026-12-31)
 
 ### Added
