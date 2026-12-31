@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/home_sections.dart';
 import '../models/home_section.dart';
 import '../models/opportunity.dart';
+import '../services/deadline_reminder_service.dart';
 import '../services/recommendation_engine.dart';
 import '../state/eligia_state.dart';
 import '../theme/eligia_colors.dart';
@@ -98,6 +99,9 @@ class _HomeScreenState extends State<HomeScreen> {
       limit: 3,
     );
     final closingSoon = state.closingSoonOpportunities.take(3).toList();
+    final deadlineAlerts = DeadlineReminderService.getAlerts(
+      opportunities: state.opportunities,
+    );
     final eligibleCount = state.eligibleOpportunities.length;
 
     return CustomScrollView(
@@ -324,6 +328,48 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               const SizedBox(height: 22),
+
+              // Deadline Reminder Alert Banner
+              if (deadlineAlerts.isNotEmpty) ...[
+                Card(
+                  color: scheme.tertiaryContainer.withValues(alpha: 0.75),
+                  child: ListTile(
+                    leading: Icon(
+                      Icons.notifications_active_rounded,
+                      color: scheme.onTertiaryContainer,
+                    ),
+                    title: Text(
+                      '${deadlineAlerts.length} Deadline ${deadlineAlerts.length == 1 ? 'Reminder' : 'Reminders'}',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        color: scheme.onTertiaryContainer,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    subtitle: Text(
+                      deadlineAlerts.first.message,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onTertiaryContainer,
+                      ),
+                    ),
+                    trailing: TextButton(
+                      onPressed: () {
+                        final ctx = _deadlinesKey.currentContext;
+                        if (ctx != null) {
+                          Scrollable.ensureVisible(
+                            ctx,
+                            duration: const Duration(milliseconds: 400),
+                            curve: Curves.easeOutCubic,
+                          );
+                        }
+                      },
+                      child: const Text('View'),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
 
               // Quick-Access Options
               const _SectionTitle(

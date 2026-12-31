@@ -28,6 +28,7 @@ class EligiaState extends ChangeNotifier {
   bool _guestMode = false;
   final Map<String, ApplicationStatus> _savedStatuses = {};
   final Map<String, Set<String>> _checkedDocuments = {};
+  final Set<String> _reminderIds = {'merit-bright-2027', 'green-campus-grant'};
 
   List<Opportunity> get opportunities => List.unmodifiable(_opportunities);
   UserProfile get profile => _profile;
@@ -107,6 +108,17 @@ class EligiaState extends ChangeNotifier {
   }
 
   bool isSaved(String opportunityId) => _savedStatuses.containsKey(opportunityId);
+
+  bool hasReminder(String opportunityId) => _reminderIds.contains(opportunityId);
+
+  void toggleReminder(String opportunityId) {
+    if (_reminderIds.contains(opportunityId)) {
+      _reminderIds.remove(opportunityId);
+    } else {
+      _reminderIds.add(opportunityId);
+    }
+    notifyListeners();
+  }
 
   bool isDocumentChecked(String opportunityId, String document) {
     return _checkedDocuments[opportunityId]?.contains(document) ?? false;

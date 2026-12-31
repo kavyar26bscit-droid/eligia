@@ -92,6 +92,35 @@ void showOpportunityDetailSheet(
                           children: [
                             MatchTierBadge(tier: result.tier, score: result.score),
                             if (status != null) ApplicationStatusBadge(status: status),
+                            ActionChip(
+                              avatar: Icon(
+                                state.hasReminder(opportunity.id)
+                                    ? Icons.notifications_active_rounded
+                                    : Icons.notifications_none_rounded,
+                                size: 16,
+                                color: state.hasReminder(opportunity.id)
+                                    ? scheme.tertiary
+                                    : scheme.onSurfaceVariant,
+                              ),
+                              label: Text(
+                                state.hasReminder(opportunity.id)
+                                    ? 'Reminder On'
+                                    : 'Remind Me',
+                              ),
+                              onPressed: () {
+                                state.toggleReminder(opportunity.id);
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    behavior: SnackBarBehavior.floating,
+                                    content: Text(
+                                      state.hasReminder(opportunity.id)
+                                          ? 'Deadline reminder enabled for ${opportunity.title}'
+                                          : 'Deadline reminder turned off',
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
                             Chip(
                               avatar: Icon(
                                 Icons.public_rounded,
