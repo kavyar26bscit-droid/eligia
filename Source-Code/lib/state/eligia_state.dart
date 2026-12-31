@@ -40,6 +40,7 @@ class EligiaState extends ChangeNotifier {
   final Map<String, ApplicationStatus> _savedStatuses = {};
   final Map<String, Set<String>> _checkedDocuments = {};
   final Set<String> _reminderIds = {'merit-bright-2027', 'green-campus-grant'};
+  final Set<String> _favoriteIds = {'merit-bright-2027'};
   final List<UploadedDocument> _uploadedDocuments = [
     UploadedDocument(
       id: 'doc-1',
@@ -211,6 +212,7 @@ class EligiaState extends ChangeNotifier {
     _opportunities.removeWhere((o) => o.id == opportunityId);
     _savedStatuses.remove(opportunityId);
     _reminderIds.remove(opportunityId);
+    _favoriteIds.remove(opportunityId);
     _checkedDocuments.remove(opportunityId);
     _repository.removeApplication(
       userId: _activeUserId,
@@ -327,6 +329,25 @@ class EligiaState extends ChangeNotifier {
   bool isSaved(String opportunityId) => _savedStatuses.containsKey(opportunityId);
 
   bool hasReminder(String opportunityId) => _reminderIds.contains(opportunityId);
+
+  bool isFavorite(String opportunityId) => _favoriteIds.contains(opportunityId);
+
+  void toggleFavorite(String opportunityId) {
+    if (_favoriteIds.contains(opportunityId)) {
+      _favoriteIds.remove(opportunityId);
+    } else {
+      _favoriteIds.add(opportunityId);
+      if (!_savedStatuses.containsKey(opportunityId)) {
+        _savedStatuses[opportunityId] = ApplicationStatus.pending;
+        _repository.saveApplicationStatus(
+          userId: _activeUserId,
+          scholarshipId: opportunityId,
+          status: ApplicationStatus.pending,
+        );
+      }
+    }
+    notifyListeners();
+  }
 
   void toggleReminder(String opportunityId) {
     if (_reminderIds.contains(opportunityId)) {
