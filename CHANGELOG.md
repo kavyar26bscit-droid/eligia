@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.20.0] — Prompt 20 Multilingual Support (English & Tamil) (2026-12-31)
+
+### Added
+- **English & Tamil Localization:** Added `AppLanguage` and `AppStrings` (`lib/l10n/app_strings.dart`), language state in `EligiaState`, a one-tap **தமிழ் / EN** switcher on `HomeScreen`, localized bottom `NavigationBar` labels, and language chips inside `AccountSheet`.
+- **Tests & Docs:** Added `test/multilingual_test.dart`, `docs/prompts/prompt-20.md`, and updated `README.md` / `CHANGELOG.md`.
+
 ## [0.19.0] — Prompt 19 Nearby Government Service Centres (2026-12-31)
 
 ### Added

@@ -23,6 +23,7 @@
   - **Profile** — Dedicated **Student Profile** editor with name, age stepper, education level, institution, course, year of study, academic score, annual family income presets, and full location details (state, city, district, PIN code) plus live completeness bar.
 - **Opportunity Detail Sheet:** Full breakdown of matched vs. missing eligibility criteria, benefits, deadlines, and required documents checklist.
 - **Offline-First Auth & Catalog:** Local email & password **Login** and **Register** pages (salted password hashing, password strength meter, demo account `kavya@eligia.app` / `Eligia123`, Forgot Password flow, Guest mode, and Account Sign-Out sheet), plus 12 curated opportunities ready immediately.
+- **Multilingual UI (English & Tamil):** One-tap language toggle (**EN / தமிழ்**) in the Home AppBar and Account sheet, powered by `lib/l10n/app_strings.dart`.
 - **Automated CI APK Builds:** GitHub Actions workflow runs `flutter analyze`, `flutter test`, and builds the release APK on every push.
 
 ---
