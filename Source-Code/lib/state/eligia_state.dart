@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/database/eligia_database_schema.dart';
 import '../data/database/secure_local_database.dart';
 import '../l10n/app_strings.dart';
+import '../models/app_notification.dart';
 import '../models/auth_user.dart';
 import '../models/opportunity.dart';
 import '../models/uploaded_document.dart';
@@ -55,6 +56,35 @@ class EligiaState extends ChangeNotifier {
       uploadedAt: DateTime(2026, 12, 31),
     ),
   ];
+  final List<AppNotification> _notifications = [
+    AppNotification(
+      id: 'notif-1',
+      title: 'New Scholarship Added',
+      message:
+          'National Merit Scholars Program is open for applications — up to ₹75,000/year.',
+      type: NotificationType.newScholarship,
+      createdAt: DateTime(2026, 12, 31, 10, 30),
+      opportunityId: 'merit-bright-2027',
+    ),
+    AppNotification(
+      id: 'notif-2',
+      title: 'Application Status: Submitted',
+      message:
+          'Your application for National Merit Scholars Program is marked Submitted.',
+      type: NotificationType.applicationUpdate,
+      createdAt: DateTime(2026, 12, 31, 14, 15),
+      opportunityId: 'merit-bright-2027',
+    ),
+    AppNotification(
+      id: 'notif-3',
+      title: 'Closing Soon Reminder',
+      message: 'Green Campus Seed Grant closes in 9 days. Review your documents!',
+      type: NotificationType.deadlineReminder,
+      createdAt: DateTime(2026, 12, 31, 16, 0),
+      opportunityId: 'green-campus-grant',
+      isRead: true,
+    ),
+  ];
 
   List<Opportunity> get opportunities => List.unmodifiable(_opportunities);
   UserProfile get profile => _profile;
@@ -67,6 +97,52 @@ class EligiaState extends ChangeNotifier {
   Map<String, ApplicationStatus> get savedStatuses => Map.unmodifiable(_savedStatuses);
   List<UploadedDocument> get uploadedDocuments =>
       List.unmodifiable(_uploadedDocuments);
+  List<AppNotification> get notifications => List.unmodifiable(_notifications);
+  int get unreadNotificationCount =>
+      _notifications.where((n) => !n.isRead).length;
+
+  void _pushNotification({
+    required String title,
+    required String message,
+    required NotificationType type,
+    String? opportunityId,
+  }) {
+    _notifications.insert(
+      0,
+      AppNotification(
+        id: 'notif-${DateTime.now().microsecondsSinceEpoch}',
+        title: title,
+        message: message,
+        type: type,
+        createdAt: DateTime.now(),
+        opportunityId: opportunityId,
+      ),
+    );
+  }
+
+  void markNotificationRead(String id) {
+    final index = _notifications.indexWhere((n) => n.id == id);
+    if (index == -1 || _notifications[index].isRead) return;
+    _notifications[index] = _notifications[index].copyWith(isRead: true);
+    notifyListeners();
+  }
+
+  void markAllNotificationsRead() {
+    var changed = false;
+    for (var i = 0; i < _notifications.length; i++) {
+      if (!_notifications[i].isRead) {
+        _notifications[i] = _notifications[i].copyWith(isRead: true);
+        changed = true;
+      }
+    }
+    if (changed) notifyListeners();
+  }
+
+  void clearNotifications() {
+    if (_notifications.isEmpty) return;
+    _notifications.clear();
+    notifyListeners();
+  }
 
   String get _activeUserId => _authService.currentUser?.id ?? 'guest-local';
   String get backendLabel => _repository.backendLabel;
@@ -114,6 +190,12 @@ class EligiaState extends ChangeNotifier {
   void addOpportunity(Opportunity opportunity) {
     _opportunities.insert(0, opportunity);
     _repository.saveScholarships(_opportunities);
+    _pushNotification(
+      title: 'New Scholarship: ${opportunity.title}',
+      message: '${opportunity.provider} · ${opportunity.benefitHighlight}',
+      type: NotificationType.newScholarship,
+      opportunityId: opportunity.id,
+    );
     notifyListeners();
   }
 
@@ -300,19 +382,22 @@ class EligiaState extends ChangeNotifier {
       scholarshipId: opportunityId,
       status: status,
     );
+    final opp = _opportunities.where((o) => o.id == opportunityId).firstOrNull;
+    _pushNotification(
+      title: 'Application Status: ${status.label}',
+      message: opp != null
+          ? '${opp.title} is now marked ${status.label}.'
+          : 'Application status updated to ${status.label}.',
+      type: NotificationType.applicationUpdate,
+      opportunityId: opportunityId,
+    );
     notifyListeners();
   }
 
   void cycleApplicationStatus(String opportunityId) {
     final current = _savedStatuses[opportunityId];
     final next = current == null ? ApplicationStatus.pending : current.next;
-    _savedStatuses[opportunityId] = next;
-    _repository.saveApplicationStatus(
-      userId: _activeUserId,
-      scholarshipId: opportunityId,
-      status: next,
-    );
-    notifyListeners();
+    setApplicationStatus(opportunityId, next);
   }
 
   List<Opportunity> get rankedOpportunities {
