@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_strings.dart';
 import '../models/auth_user.dart';
 import '../models/opportunity.dart';
 import '../models/uploaded_document.dart';
@@ -26,6 +27,7 @@ class EligiaState extends ChangeNotifier {
   final AuthService _authService;
   UserProfile _profile;
   ThemeMode _themeMode = ThemeMode.system;
+  AppLanguage _language = AppLanguage.en;
   bool _guestMode = false;
   final Map<String, ApplicationStatus> _savedStatuses = {};
   final Map<String, Set<String>> _checkedDocuments = {};
@@ -50,6 +52,8 @@ class EligiaState extends ChangeNotifier {
   List<Opportunity> get opportunities => List.unmodifiable(_opportunities);
   UserProfile get profile => _profile;
   ThemeMode get themeMode => _themeMode;
+  AppLanguage get language => _language;
+  AppStrings get strings => AppStrings(_language);
   AuthUser? get currentUser => _authService.currentUser;
   bool get isAuthenticated => _authService.isAuthenticated;
   bool get isGuestMode => _guestMode;
@@ -142,6 +146,17 @@ class EligiaState extends ChangeNotifier {
       case ThemeMode.dark:
         _themeMode = ThemeMode.system;
     }
+    notifyListeners();
+  }
+
+  void setLanguage(AppLanguage language) {
+    if (_language == language) return;
+    _language = language;
+    notifyListeners();
+  }
+
+  void toggleLanguage() {
+    _language = _language.next;
     notifyListeners();
   }
 
