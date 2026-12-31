@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.10.0] — Prompt 10 Multi-Criteria Scholarship Filters (2026-12-31)
+
+### Added
+- **Income Filter:** Extended `ScholarshipSearchService` and `ExploreScreen` with an **All Incomes** filter chip (`Up to ₹4 Lakh`, `Up to ₹6 Lakh`, `Up to ₹10 Lakh`, `No Income Cap`) alongside category, qualification, and location filters.
+- **Tests & Docs:** Updated `test/search_test.dart`, added `docs/prompts/prompt-10.md`, and updated `CHANGELOG.md`.
+
 ## [0.9.0] — Prompt 9 Scholarship Details & Application Links (2026-12-31)
 
 ### Added
