@@ -2,6 +2,12 @@
 
 All notable progress for **Eligia** is tracked below toward the 40-commit development milestone (with the final release commit reserved for the verified release APK).
 
+## [0.19.0] — Prompt 19 Nearby Government Service Centres (2026-12-31)
+
+### Added
+- **Nearby Service Centres:** Added `ServiceCentreDirectory` and `NearbyCentresScreen` to locate e-Sevai / CSC, Revenue / Tahsildar, and Bank DBT centres near the student's city/state, linked from `GovernmentServicesScreen`.
+- **Docs:** Added `docs/prompts/prompt-19.md` and updated `CHANGELOG.md`.
+
 ## [0.18.0] — Prompt 18 Secure Document Upload & Vault (2026-12-31)
 
 ### Added
