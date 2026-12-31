@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/home_sections.dart';
 import '../models/home_section.dart';
 import '../models/opportunity.dart';
+import '../services/recommendation_engine.dart';
 import '../state/eligia_state.dart';
 import '../theme/eligia_colors.dart';
 import '../widgets/auth/account_sheet.dart';
@@ -90,6 +91,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
     final ranked = state.rankedOpportunities;
     final topMatches = ranked.take(4).toList();
+    final recommendations = RecommendationEngine.recommend(
+      profile: state.profile,
+      opportunities: state.opportunities,
+      limit: 3,
+    );
     final closingSoon = state.closingSoonOpportunities.take(3).toList();
     final eligibleCount = state.eligibleOpportunities.length;
 
@@ -514,6 +520,59 @@ class _HomeScreenState extends State<HomeScreen> {
                       context,
                       opportunity: opp,
                       state: state,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+
+              // Suggested Scholarships for Student
+              _SectionHeader(
+                title: 'Suggested Scholarships',
+                subtitle: 'Tailored to ${state.profile.firstName}\'s profile',
+                actionLabel: 'Dashboard',
+                onAction: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => DashboardScreen(state: state),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              ...recommendations.map(
+                (rec) => Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Card(
+                    clipBehavior: Clip.antiAlias,
+                    child: ListTile(
+                      onTap: () => showOpportunityDetailSheet(
+                        context,
+                        opportunity: rec.opportunity,
+                        state: state,
+                      ),
+                      leading: CircleAvatar(
+                        backgroundColor: scheme.secondaryContainer,
+                        child: Text(
+                          '${rec.result.score}%',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: scheme.onSecondaryContainer,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                      title: Text(
+                        rec.opportunity.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      subtitle: Text(
+                        rec.reasons.join(' · '),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      trailing: const Icon(Icons.chevron_right_rounded),
                     ),
                   ),
                 ),
