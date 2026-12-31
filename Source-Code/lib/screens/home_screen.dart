@@ -14,6 +14,7 @@ import '../widgets/home/scholarship_categories_section.dart';
 import '../widgets/home/service_detail_sheet.dart';
 import '../widgets/opportunity_card.dart';
 import '../widgets/score_ring.dart';
+import 'assistant_screen.dart';
 import 'dashboard_screen.dart';
 import 'opportunity_detail_sheet.dart';
 
@@ -385,6 +386,63 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icons.arrow_forward_ios_rounded,
                           size: 16,
                           color: scheme.primary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              // AI Scholarship Assistant Card
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => AssistantScreen(state: state),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: scheme.secondaryContainer,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            Icons.auto_awesome_rounded,
+                            color: scheme.onSecondaryContainer,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Ask Eligia AI',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                'Get instant answers on eligibility, deadlines & docs',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                          color: scheme.secondary,
                         ),
                       ],
                     ),
