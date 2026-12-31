@@ -74,6 +74,7 @@ class _EligiaAppState extends State<EligiaApp> {
     return ListenableBuilder(
       listenable: _state,
       builder: (context, _) {
+        final s = _state.strings;
         final showAuth = !_authDismissed &&
             !_state.isAuthenticated &&
             !_state.isGuestMode;
@@ -134,31 +135,31 @@ class _EligiaAppState extends State<EligiaApp> {
                   selectedIndex: _selectedIndex,
                   onDestinationSelected: (index) =>
                       setState(() => _selectedIndex = index),
-                  destinations: const [
+                  destinations: [
                     NavigationDestination(
-                      icon: Icon(Icons.home_outlined),
-                      selectedIcon: Icon(Icons.home_rounded),
-                      label: 'Home',
+                      icon: const Icon(Icons.home_outlined),
+                      selectedIcon: const Icon(Icons.home_rounded),
+                      label: s.navHome,
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.explore_outlined),
-                      selectedIcon: Icon(Icons.explore_rounded),
-                      label: 'Explore',
+                      icon: const Icon(Icons.explore_outlined),
+                      selectedIcon: const Icon(Icons.explore_rounded),
+                      label: s.navExplore,
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.fact_check_outlined),
-                      selectedIcon: Icon(Icons.fact_check_rounded),
-                      label: 'Checker',
+                      icon: const Icon(Icons.fact_check_outlined),
+                      selectedIcon: const Icon(Icons.fact_check_rounded),
+                      label: s.navChecker,
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.bookmark_border_rounded),
-                      selectedIcon: Icon(Icons.bookmark_rounded),
-                      label: 'Saved',
+                      icon: const Icon(Icons.bookmark_border_rounded),
+                      selectedIcon: const Icon(Icons.bookmark_rounded),
+                      label: s.navSaved,
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.person_outline_rounded),
-                      selectedIcon: Icon(Icons.person_rounded),
-                      label: 'Profile',
+                      icon: const Icon(Icons.person_outline_rounded),
+                      selectedIcon: const Icon(Icons.person_rounded),
+                      label: s.navProfile,
                     ),
                   ],
                 ),

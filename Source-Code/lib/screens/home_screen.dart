@@ -94,6 +94,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
+    final s = state.strings;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
@@ -151,7 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                   Text(
-                    'Discover what you qualify for',
+                    s.appTagline,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
@@ -161,6 +162,21 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
           actions: [
+            TextButton(
+              onPressed: state.toggleLanguage,
+              style: TextButton.styleFrom(
+                visualDensity: VisualDensity.compact,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                minimumSize: const Size(0, 32),
+              ),
+              child: Text(
+                state.language.next.shortLabel,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: scheme.primary,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
             IconButton(
               tooltip: 'Search opportunities',
               onPressed: () => widget.onExploreFilter(null, null),
@@ -205,12 +221,12 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               // Greeting
               Text(
-                'Hello, ${state.profile.firstName} 👋',
+                s.greeting(state.profile.firstName),
                 style: theme.textTheme.headlineMedium,
               ),
               const SizedBox(height: 4),
               Text(
-                'Explore scholarships, essential govt. services, and instant checks.',
+                s.homeSubtitle,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: scheme.onSurfaceVariant,
                 ),
@@ -256,9 +272,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                   color: Colors.white.withValues(alpha: 0.18),
                                   borderRadius: BorderRadius.circular(999),
                                 ),
-                                child: const Text(
-                                  'ELIGIBILITY READINESS',
-                                  style: TextStyle(
+                                child: Text(
+                                  s.eligibilityReadiness,
+                                  style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
@@ -268,7 +284,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 12),
                               Text(
-                                '$eligibleCount strong matches ready',
+                                s.strongMatchesReady(eligibleCount),
                                 style: theme.textTheme.titleLarge?.copyWith(
                                   color: Colors.white,
                                   fontWeight: FontWeight.w800,
@@ -311,7 +327,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             onPressed: widget.onOpenChecker,
                             icon: const Icon(Icons.tune_rounded, size: 18),
-                            label: const Text('Update Profile'),
+                            label: Text(s.updateProfile),
                           ),
                         ),
                         const SizedBox(width: 10),
@@ -326,7 +342,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             onPressed: () => widget.onExploreFilter(null, null),
                             icon: const Icon(Icons.explore_outlined, size: 18),
-                            label: const Text('Browse All'),
+                            label: Text(s.browseAll),
                           ),
                         ),
                       ],
@@ -379,9 +395,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ],
 
               // Quick-Access Options
-              const _SectionTitle(
-                title: 'Quick Access',
-                subtitle: 'Shortcuts to get things done faster',
+              _SectionTitle(
+                title: s.quickAccess,
+                subtitle: s.quickAccessSubtitle,
               ),
               const SizedBox(height: 12),
               QuickAccessSection(
@@ -421,13 +437,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Scholarships Dashboard',
+                                s.dashboardTitle,
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
-                                'View available scholarships & personalized picks',
+                                s.dashboardSubtitle,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),
@@ -478,13 +494,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Ask Eligia AI',
+                                s.assistantTitle,
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
-                                'Get instant answers on eligibility, deadlines & docs',
+                                s.assistantSubtitle,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),
@@ -535,13 +551,13 @@ class _HomeScreenState extends State<HomeScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Application Guide',
+                                s.guideTitle,
                                 style: theme.textTheme.titleMedium?.copyWith(
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                               Text(
-                                '5-step walkthrough to apply for scholarships',
+                                s.guideSubtitle,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: scheme.onSurfaceVariant,
                                 ),
@@ -563,9 +579,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Scholarship Categories
               _SectionHeader(
-                title: 'Scholarship Categories',
-                subtitle: 'Pick a track to view matching programs',
-                actionLabel: 'See all',
+                title: s.scholarshipCategories,
+                subtitle: s.scholarshipCategoriesSubtitle,
+                actionLabel: s.seeAll,
                 onAction: () => widget.onExploreFilter(null, null),
               ),
               const SizedBox(height: 12),
@@ -581,9 +597,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Government Services
               _SectionHeader(
-                title: 'Government Services',
-                subtitle: 'Certificates & schemes you need to apply',
-                actionLabel: 'See all',
+                title: s.governmentServices,
+                subtitle: s.governmentServicesSubtitle,
+                actionLabel: s.seeAll,
                 onAction: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => GovernmentServicesScreen(state: state),
@@ -605,7 +621,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   Expanded(
                     child: _StatTile(
-                      label: 'Eligible',
+                      label: s.statEligible,
                       value: '$eligibleCount',
                       icon: Icons.verified_rounded,
                       color: scheme.secondary,
@@ -614,7 +630,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _StatTile(
-                      label: 'Closing Soon',
+                      label: s.statClosingSoon,
                       value: '${state.closingSoonOpportunities.length}',
                       icon: Icons.schedule_rounded,
                       color: scheme.tertiary,
@@ -623,7 +639,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _StatTile(
-                      label: 'Saved',
+                      label: s.statSaved,
                       value: '${state.savedOpportunities.length}',
                       icon: Icons.bookmark_rounded,
                       color: scheme.primary,
@@ -635,9 +651,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Top Matches Carousel
               _SectionHeader(
-                title: 'Top Matches for You',
-                subtitle: 'Ranked highest by your profile',
-                actionLabel: 'Explore',
+                title: s.topMatches,
+                subtitle: s.topMatchesSubtitle,
+                actionLabel: s.explore,
                 onAction: () => widget.onExploreFilter(null, null),
               ),
               const SizedBox(height: 12),
@@ -673,9 +689,9 @@ class _HomeScreenState extends State<HomeScreen> {
               Container(
                 key: _deadlinesKey,
                 child: _SectionHeader(
-                  title: 'Closing Soon',
-                  subtitle: 'Apply before these deadlines pass',
-                  actionLabel: 'View all',
+                  title: s.closingSoon,
+                  subtitle: s.closingSoonSubtitle,
+                  actionLabel: s.viewAll,
                   onAction: () => widget.onExploreFilter(null, null),
                 ),
               ),
@@ -700,9 +716,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
               // Suggested Scholarships for Student
               _SectionHeader(
-                title: 'Suggested Scholarships',
-                subtitle: 'Tailored to ${state.profile.firstName}\'s profile',
-                actionLabel: 'Dashboard',
+                title: s.suggestedScholarships,
+                subtitle: s.suggestedSubtitle(state.profile.firstName),
+                actionLabel: s.dashboard,
                 onAction: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => DashboardScreen(state: state),

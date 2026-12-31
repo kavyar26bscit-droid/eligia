@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_strings.dart';
 import '../../state/eligia_state.dart';
 
 /// Account profile / sign-out sheet launched from the Home AppBar avatar.
@@ -91,7 +92,36 @@ void showAccountSheet(
                 ],
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 14),
+            Row(
+              children: [
+                Icon(Icons.translate_rounded, size: 18, color: scheme.primary),
+                const SizedBox(width: 8),
+                Text(
+                  state.strings.languageLabel,
+                  style: theme.textTheme.labelLarge,
+                ),
+                const Spacer(),
+                ChoiceChip(
+                  selected: state.language == AppLanguage.en,
+                  label: const Text('English'),
+                  onSelected: (_) {
+                    state.setLanguage(AppLanguage.en);
+                    Navigator.of(sheetContext).pop();
+                  },
+                ),
+                const SizedBox(width: 8),
+                ChoiceChip(
+                  selected: state.language == AppLanguage.ta,
+                  label: const Text('தமிழ்'),
+                  onSelected: (_) {
+                    state.setLanguage(AppLanguage.ta);
+                    Navigator.of(sheetContext).pop();
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
             if (onEditProfile != null) ...[
               OutlinedButton.icon(
                 onPressed: () {
