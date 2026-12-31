@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_strings.dart';
+import '../../screens/admin_dashboard_screen.dart';
 import '../../state/eligia_state.dart';
 import '../backend_status_sheet.dart';
 
@@ -141,6 +142,19 @@ void showAccountSheet(
               },
               icon: const Icon(Icons.storage_rounded),
               label: const Text('Backend & Database Status'),
+            ),
+            const SizedBox(height: 10),
+            OutlinedButton.icon(
+              onPressed: () {
+                Navigator.of(sheetContext).pop();
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => AdminDashboardScreen(state: state),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.admin_panel_settings_outlined),
+              label: const Text('Admin Dashboard'),
             ),
             const SizedBox(height: 10),
             FilledButton.icon(

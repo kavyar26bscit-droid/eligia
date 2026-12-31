@@ -111,6 +111,33 @@ class EligiaState extends ChangeNotifier {
     return _repository.exportEncryptedSnapshotJson(_activeUserId);
   }
 
+  void addOpportunity(Opportunity opportunity) {
+    _opportunities.insert(0, opportunity);
+    _repository.saveScholarships(_opportunities);
+    notifyListeners();
+  }
+
+  void updateOpportunity(Opportunity updated) {
+    final index = _opportunities.indexWhere((o) => o.id == updated.id);
+    if (index == -1) return;
+    _opportunities[index] = updated;
+    _repository.saveScholarships(_opportunities);
+    notifyListeners();
+  }
+
+  void deleteOpportunity(String opportunityId) {
+    _opportunities.removeWhere((o) => o.id == opportunityId);
+    _savedStatuses.remove(opportunityId);
+    _reminderIds.remove(opportunityId);
+    _checkedDocuments.remove(opportunityId);
+    _repository.removeApplication(
+      userId: _activeUserId,
+      scholarshipId: opportunityId,
+    );
+    _repository.saveScholarships(_opportunities);
+    notifyListeners();
+  }
+
   void uploadDocument({
     required String title,
     required String fileName,
