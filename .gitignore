@@ -1,0 +1,34 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*.iml
+
+# Flutter / Dart build artifacts
+Source-Code/.dart_tool/
+Source-Code/.flutter-plugins
+Source-Code/.flutter-plugins-dependencies
+Source-Code/.packages
+Source-Code/.pub-cache/
+Source-Code/.pub/
+Source-Code/build/
+Source-Code/coverage/
+Source-Code/android/local.properties
+Source-Code/android/.gradle/
+Source-Code/android/app/debug/
+Source-Code/android/app/profile/
+Source-Code/android/app/release/
+Source-Code/android/key.properties
+Source-Code/android/*.jks
+Source-Code/android/*.keystore
+
+# Keep logs and secrets out of git
+*.log
+.env
+.env.*
