@@ -124,7 +124,40 @@ class OpportunityCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 10),
+              // Eligibility Percentage Indicator
+              Row(
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(999),
+                      child: LinearProgressIndicator(
+                        value: result.score.clamp(0, 100) / 100.0,
+                        minHeight: 6,
+                        backgroundColor: scheme.surfaceContainerHighest,
+                        color: result.isEligible
+                            ? scheme.secondary
+                            : result.score >= 60
+                                ? scheme.primary
+                                : scheme.tertiary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    '${result.score}% match',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: result.isEligible
+                          ? scheme.secondary
+                          : result.score >= 60
+                              ? scheme.primary
+                              : scheme.tertiary,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
