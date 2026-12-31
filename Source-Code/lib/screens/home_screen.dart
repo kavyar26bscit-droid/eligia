@@ -15,6 +15,7 @@ import '../widgets/home/scholarship_categories_section.dart';
 import '../widgets/home/service_detail_sheet.dart';
 import '../widgets/opportunity_card.dart';
 import '../widgets/score_ring.dart';
+import 'application_guide_screen.dart';
 import 'assistant_screen.dart';
 import 'dashboard_screen.dart';
 import 'government_services_screen.dart';
@@ -490,6 +491,63 @@ class _HomeScreenState extends State<HomeScreen> {
                           Icons.arrow_forward_ios_rounded,
                           size: 16,
                           color: scheme.secondary,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+
+              // Step-by-Step Application Guide Card
+              Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const ApplicationGuideScreen(),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 44,
+                          height: 44,
+                          decoration: BoxDecoration(
+                            color: scheme.tertiaryContainer,
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            Icons.menu_book_rounded,
+                            color: scheme.onTertiaryContainer,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Application Guide',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                '5-step walkthrough to apply for scholarships',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                          color: scheme.tertiary,
                         ),
                       ],
                     ),
